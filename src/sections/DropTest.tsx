@@ -14,7 +14,7 @@ const SPECS: [string, string][] = [
   ['Pacote 50×70', '400 folhas'],
   ['Sob medida', 'Sob consulta'],
 ]
-const DESC = 'Papel manteiga resistente à água (glassine), calandrado: liso e translúcido, com a superfície mais fechada. A água fica por cima e demora muito mais para entrar na fibra.'
+const DESC = 'Papel glassine resistente à água, calandrado: liso e translúcido, com a superfície mais fechada. A água fica por cima e demora muito mais para entrar na fibra.'
 
 export default function DropTest({ ready, desktop }: { ready: boolean; desktop: boolean }) {
   const stage = useRef<HTMLDivElement>(null)
@@ -63,16 +63,16 @@ export default function DropTest({ ready, desktop }: { ready: boolean; desktop: 
   }, [desktop])
 
   return (
-    <section className="seda" id="papel-manteiga">
+    <section className="seda" id="papel-glassine">
       <div className="seda__inner">
         <div className="seda__text">
-          <span className="label label--green reveal">Papel manteiga resistente à água</span>
+          <span className="label label--green reveal">Papel glassine resistente à água</span>
           <h2 className="title seda__title reveal" style={{ ['--reveal-delay' as string]: '120ms' }}>
-            <span className="dim">Papel manteiga que</span>
+            <span className="dim">Papel glassine que</span>
             segura a água.
           </h2>
           <p className="reveal" style={{ ['--reveal-delay' as string]: '220ms' }}>
-            Nosso papel manteiga passa pela <b>calandra</b>: uma sequência de cilindros que prensa e alisa a folha. A superfície fica mais fechada e a água demora muito mais para entrar.
+            Nosso papel glassine passa pela <b>calandra</b>: uma sequência de cilindros que prensa e alisa a folha. A superfície fica mais fechada e a água demora muito mais para entrar.
           </p>
           <p className="seda__more reveal" style={{ ['--reveal-delay' as string]: '300ms' }}>
             Vem nas gramaturas 35, 40 e 60 g, em bobinas ou resmas no formato padrão ou cortadas sob medida.
@@ -80,8 +80,8 @@ export default function DropTest({ ready, desktop }: { ready: boolean; desktop: 
           <p className="seda__more reveal" style={{ ['--reveal-delay' as string]: '380ms' }}>
             Faça o teste ao lado: a mesma gota, dois papéis.
           </p>
-          <button type="button" className="add-btn seda__add reveal" style={{ ['--reveal-delay' as string]: '440ms' }} onClick={() => pick('manteiga')}>
-            <Plus size={16} weight="bold" /> Adicionar papel manteiga ao orçamento
+          <button type="button" className="add-btn seda__add reveal" style={{ ['--reveal-delay' as string]: '440ms' }} onClick={() => pick('glassine')}>
+            <Plus size={16} weight="bold" /> Adicionar papel glassine ao orçamento
           </button>
         </div>
 
@@ -105,7 +105,7 @@ export default function DropTest({ ready, desktop }: { ready: boolean; desktop: 
                   <span className="dt-drop" />
                 </div>
                 <figcaption>
-                  <span className="dt-name">Papel manteiga comum</span>
+                  <span className="dt-name">Papel glassine comum</span>
                   <span className="dt-status dt-status--bad">Absorveu na hora</span>
                 </figcaption>
               </figure>
@@ -115,7 +115,7 @@ export default function DropTest({ ready, desktop }: { ready: boolean; desktop: 
                   <span className="dt-drop" />
                 </div>
                 <figcaption>
-                  <span className="dt-name">Manteiga resistente à água Impermapel</span>
+                  <span className="dt-name">Glassine resistente à água Impermapel</span>
                   <span className="dt-status dt-status--good">A gota continua em cima</span>
                 </figcaption>
               </figure>

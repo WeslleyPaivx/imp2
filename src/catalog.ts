@@ -1,7 +1,7 @@
 /** Catálogo de papéis Impermapel 2026: usado na seção Catálogo e no orçamento. Só dados confirmados. */
 export type CatalogItem = {
   id: string
-  /** endereço da página do papel (ex.: papel-manteiga) */
+  /** endereço da página do papel (ex.: papel-glassine) */
   slug?: string
   kind: 'papel' | 'servico'
   line?: string
@@ -25,7 +25,7 @@ export const FORMATS = [
 export type FormatId = (typeof FORMATS)[number]['id']
 
 export const PAPERS: CatalogItem[] = [
-  { id: 'manteiga', slug: 'papel-manteiga', kind: 'papel', line: '01', name: 'Papel Manteiga Resistente à Água', short: 'Papel manteiga resistente à água (glassine)', photo: 'media/produtos/glassine', desc: 'Papel glassine de acabamento liso e aparência translúcida. Calandrado: resistente à água, demora muito mais para molhar. Não é à prova d’água.', grams: ['35 g', '40 g', '60 g'], badge: 'Calandrado' },
+  { id: 'glassine', slug: 'papel-glassine', kind: 'papel', line: '01', name: 'Papel Glassine Resistente à Água', short: 'Papel glassine resistente à água', photo: 'media/produtos/glassine', desc: 'Papel glassine de acabamento liso e aparência translúcida. Calandrado: resistente à água, demora muito mais para molhar. Não é à prova d’água.', grams: ['35 g', '40 g', '60 g'], badge: 'Calandrado' },
   { id: 'seda', slug: 'papel-seda', kind: 'papel', line: '04', name: 'Papel Seda', short: 'Papel seda', photo: 'media/produtos/seda', desc: 'Papel leve utilizado em diferentes aplicações de proteção, acondicionamento e apresentação de produtos.', grams: ['18 g', '20 g', '25 g'] },
   { id: 'panetone', slug: 'papel-panetone', kind: 'papel', line: '02', name: 'Papel Panetone', short: 'Papel panetone', photo: 'media/produtos/panetone', desc: 'Para embalagem de panetones e produtos de confeitaria, conforme a necessidade de apresentação e acondicionamento.', grams: [] },
   { id: 'monolucido', slug: 'papel-monolucido', kind: 'papel', line: '03', name: 'Papel Monolúcido', short: 'Papel monolúcido', photo: 'media/produtos/monolucido', desc: 'Acabamento liso característico em uma das faces. Para diferentes projetos de conversão e embalagem.', grams: [] },

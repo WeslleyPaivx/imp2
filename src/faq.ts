@@ -3,16 +3,16 @@ import { WHATSAPP_LABEL, EMAIL_COMERCIAL } from './site'
 /** Perguntas frequentes: aparecem na página e nos dados estruturados (FAQPage). Só fatos confirmados pela Impermapel. */
 export const FAQ: { q: string; a: string }[] = [
   {
-    q: 'O papel manteiga da Impermapel é à prova d’água?',
-    a: 'Não é à prova d’água: ele é resistente à água. O papel manteiga (glassine) passa pela calandra, que prensa e alisa a folha: a superfície fica mais lisa e fechada, a gota fica por cima e a água demora muito mais para entrar do que num papel manteiga comum.',
+    q: 'O papel glassine da Impermapel é à prova d’água?',
+    a: 'Não é à prova d’água: ele é resistente à água. O papel glassine passa pela calandra, que prensa e alisa a folha: a superfície fica mais lisa e fechada, a gota fica por cima e a água demora muito mais para entrar do que num papel glassine comum.',
   },
   {
     q: 'Quais papéis a Impermapel fabrica?',
-    a: 'Papel manteiga resistente à água (glassine), papel seda, papel panetone, papel monolúcido, papel strong, papel bucha e papel manilha. Todos em bobinas ou resmas.',
+    a: 'Papel glassine resistente à água, papel seda, papel panetone, papel monolúcido, papel strong, papel bucha e papel manilha. Todos em bobinas ou resmas.',
   },
   {
     q: 'Quais gramaturas estão disponíveis?',
-    a: 'Papel manteiga resistente à água (glassine) e papel manilha em 35, 40 e 60 g/m²; papel seda em 18, 20 e 25 g/m². Para os demais papéis, a gramatura é sob consulta. Fazemos qualquer largura e gramatura, mediante a conjugação.',
+    a: 'Papel glassine resistente à água e papel manilha em 35, 40 e 60 g/m²; papel seda em 18, 20 e 25 g/m². Para os demais papéis, a gramatura é sob consulta. Fazemos qualquer largura e gramatura, mediante a conjugação.',
   },
   {
     q: 'Quais são os formatos de papel disponíveis?',

@@ -23,8 +23,8 @@
   ],
   "redirects": [
     {
-      "source": "/papel-glassine",
-      "destination": "/papel-manteiga",
+      "source": "/papel-manteiga",
+      "destination": "/papel-glassine",
       "permanent": true
     }
   ]

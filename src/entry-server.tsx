@@ -71,7 +71,7 @@ export function jsonLd() {
     name: 'Impermapel',
     legalName: 'Impermapel Indústria e Comércio de Papéis Ltda',
     description:
-      'Indústria e comércio de papéis especiais em Santana de Parnaíba (SP): papel manteiga resistente à água (glassine), seda, panetone, monolúcido, strong, bucha e manilha, em bobinas e resmas, em qualquer largura e gramatura. Calandragem e rebobinamento de papel.',
+      'Indústria e comércio de papéis especiais em Santana de Parnaíba (SP): papel glassine resistente à água, seda, panetone, monolúcido, strong, bucha e manilha, em bobinas e resmas, em qualquer largura e gramatura. Calandragem e rebobinamento de papel.',
     url: SITE_URL,
     logo: `${SITE_URL}icon-512.png`,
     image: `${SITE_URL}og-image.jpg`,
@@ -95,7 +95,7 @@ export function jsonLd() {
       availableLanguage: 'Portuguese',
       url: WHATSAPP_URL,
     },
-    knowsAbout: ['papel manteiga resistente à água', 'papel glassine', 'papel seda', 'papel manilha', 'papel monolúcido', 'papel panetone', 'papel strong', 'papel bucha', 'calandragem de papel', 'rebobinamento de papel'],
+    knowsAbout: ['papel glassine resistente à água', 'papel seda', 'papel manilha', 'papel monolúcido', 'papel panetone', 'papel strong', 'papel bucha', 'calandragem de papel', 'rebobinamento de papel'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Catálogo de papéis Impermapel 2026',

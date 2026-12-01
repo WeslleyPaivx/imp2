@@ -5,8 +5,8 @@ import { asset } from '../site'
 import './Process.css'
 
 const STEPS = [
-  { n: '01', icon: <Files size={22} />, t: 'Escolha', d: 'Manteiga resistente à água, seda, manilha, monolúcido, panetone, strong ou bucha, na gramatura certa para o seu uso.' },
-  { n: '02', icon: <Rows size={22} />, t: 'Calandragem', d: 'Os cilindros prensam e alisam a folha. É aqui que o papel manteiga ganha resistência à água.' },
+  { n: '01', icon: <Files size={22} />, t: 'Escolha', d: 'Glassine resistente à água, seda, manilha, monolúcido, panetone, strong ou bucha, na gramatura certa para o seu uso.' },
+  { n: '02', icon: <Rows size={22} />, t: 'Calandragem', d: 'Os cilindros prensam e alisam a folha. É aqui que o papel glassine ganha resistência à água.' },
   { n: '03', icon: <Scissors size={22} />, t: 'Corte ou bobina', d: 'Folhas de 50×70, 25×35 ou 70×100 cm, sob medida, ou bobinas rebobinadas.' },
   { n: '04', icon: <Truck size={22} />, t: 'Palete e entrega', d: 'Embalado em kraft, paletizado e enviado para todo o Brasil.' },
 ]

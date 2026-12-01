@@ -11,7 +11,7 @@ export default function PageTop() {
         </a>
         <nav className="ptop__nav glass-dark" aria-label="Menu">
           <a href="/#catalogo">Catálogo</a>
-          <a href="/papel-manteiga">Papel manteiga</a>
+          <a href="/papel-glassine">Papel glassine</a>
           <a href="/#processo">Processo</a>
         </nav>
         <a className="btn btn--light ptop__cta" href={WHATSAPP_URL} target="_blank" rel="noreferrer">

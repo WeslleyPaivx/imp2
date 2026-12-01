@@ -121,7 +121,7 @@ function PickerForm({ id, onDone, onAdd }: { id: string; onDone: () => void; onA
         {isService && (
           <label className="pk__field">
             <span className="pk__legend">{p.id === 'rebobinamento' ? 'Papel e largura das bobinas' : 'Qual papel e quanto'}</span>
-            <input className="pk__input" type="text" placeholder={p.id === 'rebobinamento' ? 'Ex.: papel manteiga 40 g, largura 50 cm' : 'Ex.: papel seda 20 g em bobina'} value={size} onChange={(e) => setSize(e.target.value)} />
+            <input className="pk__input" type="text" placeholder={p.id === 'rebobinamento' ? 'Ex.: papel glassine 40 g, largura 50 cm' : 'Ex.: papel seda 20 g em bobina'} value={size} onChange={(e) => setSize(e.target.value)} />
           </label>
         )}
 
