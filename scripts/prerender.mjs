@@ -39,5 +39,11 @@ const ld = ssr.jsonLd()
 page('index.html', (h) => h.replace('<!--app-->', ssr.render()).replace('<!--jsonld-->', ld))
 page('privacidade.html', (h) => h.replace('<!--app-->', ssr.renderLegal('privacidade')))
 page('termos.html', (h) => h.replace('<!--app-->', ssr.renderLegal('termos')))
+for (const p of ssr.PAPERS) {
+  const pld = ssr.productJsonLd(p.slug)
+    .map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`)
+    .join('\n    ')
+  page(`${p.slug}.html`, (h) => h.replace('<!--app-->', ssr.renderProduct(p.slug)).replace('<!--jsonld-->', pld))
+}
 
 rmSync(resolve(root, 'dist-ssr'), { recursive: true, force: true })

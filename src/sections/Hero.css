@@ -121,6 +121,11 @@
   transition: opacity 1s var(--ease) 0.5s, transform 1s var(--ease) 0.5s;
 }
 .hero__facts.is-in { opacity: 1; transform: none; }
+
+/* entrada do texto do hero só com CSS: aparece assim que a página pinta, sem esperar o JavaScript */
+.hero-in { animation: hero-in 0.9s var(--ease) both; animation-delay: var(--d, 0ms); }
+@keyframes hero-in { from { opacity: 0.001; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-in { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .hero__facts { opacity: 1; transform: none; transition: none; } }
 .hero__facts li {
   display: flex;

@@ -1,4 +1,4 @@
-import { ArrowRight, WhatsappLogo } from '@phosphor-icons/react'
+import { ArrowRight, WhatsappLogo, FilePdf } from '@phosphor-icons/react'
 import { WHATSAPP_URL, asset } from '../site'
 import { useQuote } from '../quote/QuoteContext'
 import './Cta.css'
@@ -23,13 +23,16 @@ export default function Cta() {
                 <span className="btn__dot"><ArrowRight size={16} weight="bold" /></span>
               </button>
             ) : (
-              <a className="btn btn--light" href="#catalogo">
+              <a className="btn btn--light" href="/#catalogo">
                 Montar orçamento
                 <span className="btn__dot"><ArrowRight size={16} weight="bold" /></span>
               </a>
             )}
             <a className="btn btn--glass glass-dark" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
               <WhatsappLogo size={18} /> Falar no WhatsApp
+            </a>
+            <a className="btn btn--glass glass-dark" href="/catalogo-impermapel-2026.pdf" download="Catalogo-Impermapel-2026.pdf" target="_blank" rel="noopener">
+              <FilePdf size={18} /> Baixar catálogo
             </a>
           </div>
           <hr className="reveal" style={{ ['--reveal-delay' as string]: '380ms' }} />

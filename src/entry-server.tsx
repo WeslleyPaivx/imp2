@@ -1,9 +1,12 @@
 import { renderToString } from 'react-dom/server'
 import App from './App'
 import LegalPage from './legal/LegalPage'
+import ProductPage from './pages/ProductPage'
+import { productFaq } from './pages/productFaq'
 import { DOCS } from './legal/content'
 import { FAQ } from './faq'
-import { PAPERS, SERVICES } from './catalog'
+import { PAPERS, SERVICES, bySlug, productDescription } from './catalog'
+export { PAPERS } from './catalog'
 import { SITE_URL, WHATSAPP_NUMBER, EMAIL_COMERCIAL, CNPJ, WHATSAPP_URL } from './site'
 export { GA_ID } from './site'
 
@@ -15,6 +18,48 @@ export function render() {
 /** HTML das páginas de política e termos. */
 export function renderLegal(slug: 'privacidade' | 'termos') {
   return renderToString(<LegalPage doc={DOCS[slug]} />)
+}
+
+/** HTML da página de um papel. */
+export function renderProduct(slug: string) {
+  return renderToString(<ProductPage p={bySlug(slug)!} />)
+}
+
+/** Dados estruturados da página de um papel: produto, trilha de navegação e perguntas. */
+export function productJsonLd(slug: string) {
+  const p = bySlug(slug)!
+  const url = `${SITE_URL}${p.slug}`
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: p.name,
+      description: productDescription(p),
+      image: `${SITE_URL}${p.photo}-720.webp`,
+      url,
+      category: 'Papéis especiais',
+      brand: { '@type': 'Brand', name: 'Impermapel' },
+      manufacturer: { '@id': `${SITE_URL}#empresa` },
+      additionalProperty: [
+        { '@type': 'PropertyValue', name: 'Fornecimento', value: 'Bobinas e resmas' },
+        { '@type': 'PropertyValue', name: 'Gramaturas', value: p.grams.length ? `${p.grams.join(', ')}/m²` : 'Sob consulta' },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: SITE_URL },
+        { '@type': 'ListItem', position: 2, name: 'Catálogo', item: `${SITE_URL}#catalogo` },
+        { '@type': 'ListItem', position: 3, name: p.name, item: url },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: productFaq(p).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ]
 }
 
 /** Dados estruturados (schema.org) da Impermapel. Só informações confirmadas. */

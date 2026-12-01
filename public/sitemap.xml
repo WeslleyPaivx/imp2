@@ -21,6 +21,41 @@
       <video:content_loc>https://imp-2-sepia.vercel.app/media/calandra.mp4</video:content_loc>
     </video:video>
   </url>
+  <url>
+    <loc>https://imp-2-sepia.vercel.app/papel-glassine</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/produtos/glassine-720.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://imp-2-sepia.vercel.app/papel-panetone</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/produtos/panetone-720.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://imp-2-sepia.vercel.app/papel-monolucido</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/produtos/monolucido-720.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://imp-2-sepia.vercel.app/papel-seda</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/produtos/seda-720.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://imp-2-sepia.vercel.app/papel-strong</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/produtos/strong-720.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://imp-2-sepia.vercel.app/papel-bucha</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/produtos/bucha-720.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://imp-2-sepia.vercel.app/papel-manilha</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/produtos/manilha-720.webp</image:loc></image:image>
+  </url>
   <url><loc>https://imp-2-sepia.vercel.app/privacidade</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://imp-2-sepia.vercel.app/termos</loc><lastmod>2026-12-01</lastmod></url>
 </urlset>

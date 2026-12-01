@@ -3,7 +3,7 @@ import { WHATSAPP_URL, WHATSAPP_LABEL, EMAIL_COMERCIAL, EMAIL_CONTATO, ENDERECO,
 import './Footer.css'
 
 const COLS = [
-  { t: 'Produtos', links: [['Papel seda', '#papel-seda'], ['Papel glassine', '#catalogo'], ['Papel manilha', '#catalogo'], ['Papel panetone', '#catalogo'], ['Catálogo completo', '#catalogo']] },
+  { t: 'Produtos', links: [['Papel seda', '/papel-seda'], ['Papel glassine', '/papel-glassine'], ['Papel manilha', '/papel-manilha'], ['Papel monolúcido', '/papel-monolucido'], ['Papel panetone', '/papel-panetone'], ['Papel strong', '/papel-strong'], ['Papel bucha', '/papel-bucha'], ['Catálogo em PDF', '/catalogo-impermapel-2026.pdf']] },
   { t: 'Serviços', links: [['Calandragem', '#processo'], ['Rebobinamento', '#processo'], ['Corte sob medida', '#catalogo'], ['Entrega no Brasil', '#processo']] },
   { t: 'Contato', links: [[`WhatsApp ${WHATSAPP_LABEL}`, WHATSAPP_URL], ['Perguntas frequentes', '#perguntas'], [EMAIL_COMERCIAL, `mailto:${EMAIL_COMERCIAL}`], [EMAIL_CONTATO, `mailto:${EMAIL_CONTATO}`]] },
 ]

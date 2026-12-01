@@ -4,26 +4,14 @@ import { WHATSAPP_URL, asset } from '../site'
 import { prefersReduced } from '../motion/env'
 import './Hero.css'
 
-type Props = { onReady: () => void; ready: boolean }
+type Props = { ready: boolean }
 
 /** Pausa no último quadro (a coroa d'água) antes de recomeçar o vídeo. */
 const HOLD_MS = 1400
 
-export default function Hero({ onReady, ready }: Props) {
+export default function Hero({ ready }: Props) {
   const stageRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
-  const readyFired = useRef(false)
-
-  // a tela de carregamento sai quando o vídeo tem o primeiro quadro
-  useEffect(() => {
-    const v = videoRef.current
-    if (!v) return
-    const fire = () => { if (!readyFired.current) { readyFired.current = true; onReady() } }
-    if (v.readyState >= 2) fire()
-    v.addEventListener('loadeddata', fire)
-    v.addEventListener('error', fire)
-    return () => { v.removeEventListener('loadeddata', fire); v.removeEventListener('error', fire) }
-  }, [onReady])
 
   // a gota só cai depois que a tela de carregamento sai; depois repete com um fade
   useEffect(() => {
@@ -82,7 +70,7 @@ export default function Hero({ onReady, ready }: Props) {
           poster={asset('media/gota-cinza-poster.webp')}
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
         />
       </div>
       <div className="checks hero__checks" aria-hidden>{Array.from({ length: 16 }).map((_, i) => <i key={i} />)}</div>
@@ -103,15 +91,15 @@ export default function Hero({ onReady, ready }: Props) {
       </nav>
 
       <div className="hero__content">
-        <img className="hero__logo reveal" style={{ ['--reveal-delay' as string]: '0ms' }} src={asset('logo-branco.svg')} alt="" width={621} height={305} />
-        <h1 className="hero__title reveal" style={{ ['--reveal-delay' as string]: '120ms' }}>
+        <img className="hero__logo hero-in" style={{ ['--d' as string]: '0ms' }} src={asset('logo-branco.svg')} alt="" width={621} height={305} />
+        <h1 className="hero__title hero-in" style={{ ['--d' as string]: '60ms' }}>
           <span className="sr-only">Impermapel: </span>
           O papel ideal para o seu <em>projeto.</em>
         </h1>
-        <p className="hero__lead reveal" style={{ ['--reveal-delay' as string]: '220ms' }}>
+        <p className="hero__lead">
           Papéis especiais em bobinas e resmas, em qualquer largura e gramatura. Papel seda resistente à água, glassine, manilha, monolúcido e mais, direto da fábrica em Santana de Parnaíba (SP) para todo o Brasil.
         </p>
-        <div className="hero__ctas reveal" style={{ ['--reveal-delay' as string]: '320ms' }}>
+        <div className="hero__ctas hero-in" style={{ ['--d' as string]: '320ms' }}>
           <a className="btn btn--light" href="#catalogo">
             Ver catálogo
             <span className="btn__dot"><ArrowRight size={16} weight="bold" /></span>

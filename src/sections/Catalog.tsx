@@ -1,4 +1,4 @@
-import { ArrowsClockwise, Rows, Plus, Package, Ruler, ArrowRight } from '@phosphor-icons/react'
+import { ArrowsClockwise, Rows, Plus, Package, Ruler, ArrowRight, FilePdf } from '@phosphor-icons/react'
 import { PAPERS } from '../catalog'
 import { useQuote } from '../quote/QuoteContext'
 import { responsive } from '../site'
@@ -24,6 +24,9 @@ export default function Catalog() {
             </h2>
           </div>
           <div className="cat__badges reveal" style={{ ['--reveal-delay' as string]: '220ms' }}>
+            <a className="cat__pdf" href="/catalogo-impermapel-2026.pdf" download="Catalogo-Impermapel-2026.pdf" target="_blank" rel="noopener">
+              <FilePdf size={20} weight="fill" /><span><b>Baixar catálogo em PDF</b><small>11 páginas · 1,7 MB</small></span>
+            </a>
             <span><Package size={20} /><span>Todos em <b>bobinas e resmas</b></span></span>
             <span><Ruler size={20} /><span><b>Qualquer largura e gramatura</b>, mediante a conjugação</span></span>
           </div>
@@ -32,14 +35,15 @@ export default function Catalog() {
         <div className="cat__grid">
           {PAPERS.map((p, i) => (
             <article className="pcard reveal" key={p.id} style={{ ['--reveal-delay' as string]: `${80 + (i % 4) * 90}ms` }}>
-              <button type="button" className="pcard__photo" onClick={() => pick(p.id)} aria-label={`Adicionar ${p.name} ao orçamento`}>
+              <a className="pcard__photo" href={`/${p.slug}`} aria-label={`Ver detalhes do ${p.short}`}>
                 <img {...responsive(p.photo!, [240, 360, 720])} sizes="(max-width: 600px) 45vw, (max-width: 1180px) 44vw, 330px" alt={p.name} width={360} height={360} loading="lazy" decoding="async" />
                 {p.badge && <span className="pcard__badge">{p.badge}</span>}
-              </button>
+              </a>
               <div className="pcard__body">
                 <span className="pcard__line">Linha {p.line}</span>
-                <h3>{p.name}</h3>
+                <h3><a href={`/${p.slug}`}>{p.name}</a></h3>
                 <p>{p.desc}</p>
+                <a className="pcard__more" href={`/${p.slug}`}>Ver detalhes <ArrowRight size={13} /></a>
                 <div className="pcard__grams">
                   {(p.grams.length ? p.grams.map((g) => `${g}/m²`) : ['Gramatura sob consulta']).map((g) => <span key={g}>{g}</span>)}
                 </div>
