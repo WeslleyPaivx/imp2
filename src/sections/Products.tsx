@@ -1,0 +1,82 @@
+import { ArrowsClockwise, Rows } from '@phosphor-icons/react'
+import './Products.css'
+
+const PRODUCTS = [
+  { tone: 'seda', tag: 'Carro-chefe', name: 'Papel seda resistente à água', desc: 'Calandrado na nossa fábrica. A água demora muito mais para entrar.', grams: ['18 g', '20 g', '25 g'] },
+  { tone: 'manteiga', name: 'Manteiga · Manilha · Glass · Manteca', desc: 'A linha completa de papéis finos, em três gramaturas.', grams: ['35 g', '40 g', '60 g'] },
+  { tone: 'kraft', name: 'Papel kraft', desc: 'Gramatura e formato sob consulta.', grams: ['sob consulta'] },
+  { tone: 'panetone', name: 'Papel para panetone', desc: 'Gramatura e formato sob consulta.', grams: ['sob consulta'] },
+]
+
+const FORMATS = [
+  { w: 70, h: 100, label: '70 × 100 cm' },
+  { w: 50, h: 70, label: '50 × 70 cm', note: '400 folhas por pacote' },
+  { w: 25, h: 35, label: '25 × 35 cm' },
+]
+
+export default function Products() {
+  return (
+    <section className="prod" id="produtos">
+      <div className="wrap">
+        <div className="prod__head">
+          <span className="label label--green reveal">Produtos</span>
+          <h2 className="title prod__title reveal" style={{ ['--reveal-delay' as string]: '120ms' }}>
+            <span className="dim">Nossos papéis,</span>
+            em folha ou bobina.
+          </h2>
+        </div>
+
+        <div className="prod__grid">
+          {PRODUCTS.map((p, i) => (
+            <article className={`pc tone-${p.tone} reveal`} key={p.name} style={{ ['--reveal-delay' as string]: `${120 + i * 110}ms` }}>
+              <div className="pc__stack" aria-hidden><i /><i /><i /><i /></div>
+              {p.tag && <span className="pc__tag">{p.tag}</span>}
+              <h3>{p.name}</h3>
+              <p>{p.desc}</p>
+              <div className="pc__grams">{p.grams.map((g) => <span key={g}>{g}</span>)}</div>
+            </article>
+          ))}
+        </div>
+
+        <div className="prod__bottom">
+          <div className="formats reveal">
+            <div className="formats__head">
+              <span className="label">Formatos padrão</span>
+              <span className="formats__hint">em escala</span>
+            </div>
+            <div className="formats__row">
+              {FORMATS.map((f) => (
+                <figure key={f.label} className="fmt">
+                  <div className="fmt__sheet" style={{ width: `calc(${f.w} * var(--cm))`, height: `calc(${f.h} * var(--cm))` }} />
+                  <figcaption><b>{f.label}</b>{f.note && <span>{f.note}</span>}</figcaption>
+                </figure>
+              ))}
+              <figure className="fmt fmt--custom">
+                <div className="fmt__sheet" style={{ width: 'calc(42 * var(--cm))', height: 'calc(58 * var(--cm))' }}>?</div>
+                <figcaption><b>Sob medida</b><span>sob consulta</span></figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div className="services reveal" style={{ ['--reveal-delay' as string]: '260ms' }}>
+            <span className="label">Também fazemos</span>
+            <div className="service">
+              <span className="service__icon glass"><Rows size={20} /></span>
+              <div>
+                <h3>Calandragem de papel</h3>
+                <p>Passamos o papel pelos cilindros da calandra para deixar a folha mais lisa e fechada.</p>
+              </div>
+            </div>
+            <div className="service">
+              <span className="service__icon glass"><ArrowsClockwise size={20} /></span>
+              <div>
+                <h3>Rebobinamento</h3>
+                <p>Bobinas rebobinadas na largura e no peso que a sua produção usa. Mínimo de 1.000 kg.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

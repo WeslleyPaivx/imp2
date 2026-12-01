@@ -1,0 +1,57 @@
+.foot { position: relative; overflow: hidden; padding: 80px 0 40px; border-top: 1px solid var(--line); }
+.foot__word {
+  position: absolute;
+  left: 50%;
+  bottom: -2%;
+  width: min(1500px, 96%);
+  aspect-ratio: 614 / 60;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(115, 126, 92, 0.16), rgba(115, 126, 92, 0.04));
+  -webkit-mask: url('../assets/palavra-mask.svg') center / contain no-repeat;
+  mask: url('../assets/palavra-mask.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+.foot .wrap { position: relative; }
+.foot__top { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 2.3fr); gap: 56px; }
+.foot__brand img { height: 74px; width: auto; }
+.foot__brand p { margin-top: 20px; max-width: 320px; color: var(--ink-dim); font-size: 15px; line-height: 1.6; }
+.foot__social { display: flex; gap: 10px; margin-top: 24px; }
+.foot__social a { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; color: var(--green-deep); }
+.foot__cols { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 0.85fr) minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; }
+.foot__cols ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.foot__cols a, .foot address a {
+  display: inline-block;
+  font-size: 14.5px;
+  color: var(--ink-dim);
+  transition: color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.foot__cols a:hover { color: var(--ink-strong); transform: translateX(3px); }
+.foot address { font-style: normal; margin-top: 18px; }
+.foot address a { display: flex; flex-direction: column; line-height: 1.6; }
+.foot__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 70px;
+  padding: 22px 0 clamp(40px, 7vw, 110px);
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+@media (max-width: 1100px) {
+  .foot__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot__top { grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); }
+}
+@media (max-width: 600px) {
+  .foot__cols > div:nth-child(n + 3) { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .foot { padding-top: 56px; }
+  .foot__top { grid-template-columns: 1fr; gap: 44px; }
+  .foot__brand { text-align: center; }
+  .foot__brand img { margin: 0 auto; height: 64px; }
+  .foot__brand p { margin-left: auto; margin-right: auto; }
+  .foot__social { justify-content: center; }
+  .foot__bottom { justify-content: center; text-align: center; margin-top: 48px; }
+}
