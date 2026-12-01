@@ -1,5 +1,5 @@
-import { ArrowRight } from '@phosphor-icons/react'
-import { asset, WHATSAPP_URL } from '../site'
+import { asset } from '../site'
+import QuoteNavButton from '../quote/QuoteNavButton'
 
 /** Barra verde do topo nas páginas internas (papéis). */
 export default function PageTop() {
@@ -14,10 +14,7 @@ export default function PageTop() {
           <a href="/papel-glassine">Papel glassine</a>
           <a href="/#processo">Processo</a>
         </nav>
-        <a className="btn btn--light ptop__cta" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-          Fale conosco
-          <span className="btn__dot"><ArrowRight size={16} weight="bold" /></span>
-        </a>
+        <QuoteNavButton className="ptop__cta" />
       </div>
     </header>
   )

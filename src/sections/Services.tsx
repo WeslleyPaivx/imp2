@@ -8,19 +8,10 @@ const SHEETS = [
   { w: 25, h: 35, label: '25 × 35 cm' },
 ]
 
-/** Calandragem, rebobinamento e formatos padrão: vem logo depois do teste da gota. */
-export default function Services() {
+/** Formatos padrão + serviços (calandragem, rebobinamento): bloco dentro da seção "Como fazemos". */
+export default function ServicesBlock() {
   const { pick } = useQuote()
   return (
-    <section className="svc" id="servicos">
-      <div className="wrap">
-        <div className="svc__head">
-          <span className="label label--green reveal">Serviços e formatos</span>
-          <h2 className="title svc__title reveal" style={{ ['--reveal-delay' as string]: '120ms' }}>
-            <span className="dim">Calandragem e rebobinamento,</span>
-            no formato que você precisa.
-          </h2>
-        </div>
         <div className="prod__bottom">
           <div className="formats reveal">
             <div className="formats__head">
@@ -61,7 +52,5 @@ export default function Services() {
             </div>
           </div>
         </div>
-      </div>
-    </section>
   )
 }

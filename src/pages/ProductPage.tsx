@@ -142,7 +142,7 @@ export default function ProductPage({ p }: { p: CatalogItem }) {
       <PageTop />
       <main>
         <Detail p={p} />
-        {p.id === 'glassine' && <DropTest ready={ready} desktop={desktop} />}
+        {p.id === 'glassine' && <DropTest ready={ready} />}
         <ProductFaq p={p} />
         <Others p={p} />
         <Cta />

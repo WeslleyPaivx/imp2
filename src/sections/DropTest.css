@@ -22,7 +22,6 @@
 /* ---------- mockup do teste ---------- */
 .dt-stage { perspective: 1400px; }
 .dt-card {
-  --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 30%;
   position: relative;
   border-radius: 16px;
   background: linear-gradient(180deg, #ffffff, #f4f6f0);
@@ -33,23 +32,7 @@
   transform: translateY(40px) scale(0.96);
   transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
 }
-.dt-stage.on .dt-card {
-  opacity: 1;
-  transform: rotateX(var(--ry)) rotateY(var(--rx));
-  transition: opacity 0.7s var(--ease), transform 0.3s var(--ease);
-}
-.dt-light {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.55), transparent 60%);
-  mix-blend-mode: soft-light;
-  transition: opacity 0.4s var(--ease);
-}
-.dt-stage:hover .dt-light { opacity: 1; }
-
+.dt-stage.on .dt-card { opacity: 1; transform: none; }
 .dt-bar {
   display: flex;
   align-items: center;
@@ -222,16 +205,6 @@
   padding: 20px 22px 22px;
 }
 .dt-desc { font-size: 14px; line-height: 1.65; color: var(--ink-dim); }
-.dt-rest { color: transparent; }
-.dt-caret {
-  display: inline-block;
-  width: 2px;
-  height: 1.05em;
-  margin: 0 1px -2px;
-  background: var(--green);
-  opacity: 0;
-}
-.dt-desc.done .dt-caret { opacity: 1; animation: dt-blink 1s steps(2) infinite; }
 .dt-specs { margin: 0; display: grid; gap: 0; }
 .dt-specs div {
   display: flex;
@@ -249,26 +222,6 @@
 .dt-stage.on .dt-specs div { opacity: 1; transform: none; }
 .dt-specs dt { color: var(--ink-faint); }
 .dt-specs dd { margin: 0; font-family: var(--mono); color: var(--ink-strong); text-align: right; }
-
-/* recursos */
-.seda__features {
-  max-width: calc(var(--section-w) + var(--section-px) * 2);
-  margin: 88px auto 0;
-  padding: 0 var(--section-px);
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
-}
-.seda__icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  color: var(--green-deep);
-}
-.seda__feature h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; margin: 20px 0 8px; color: var(--ink-strong); }
-.seda__feature p { color: var(--ink-dim); font-size: 15px; line-height: 1.65; max-width: 340px; }
 
 @media (prefers-reduced-motion: reduce) {
   .dt-card { opacity: 1; transform: none; }
@@ -300,7 +253,4 @@
   .dt-status { font-size: 11px; }
   .dt-sheet { padding: 16px; }
   .dt-specs div:nth-child(n + 4) { display: none; }
-  .seda__features { grid-template-columns: 1fr; gap: 30px; margin-top: 56px; text-align: center; }
-  .seda__icon { margin: 0 auto; }
-  .seda__feature p { margin: 0 auto; }
 }

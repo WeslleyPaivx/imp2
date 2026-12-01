@@ -1,10 +1,7 @@
 import { useEffect, useState } from 'react'
 import Hero from './sections/Hero'
 import DropTest from './sections/DropTest'
-import Stats from './sections/Stats'
-import Process from './sections/Process'
 import Catalog from './sections/Catalog'
-import Services from './sections/Services'
 import Factory from './sections/Factory'
 import Cta from './sections/Cta'
 import Faq from './sections/Faq'
@@ -47,11 +44,8 @@ export default function App() {
       <main>
         <Hero ready={ready} />
         <Catalog />
-        <DropTest ready={ready} desktop={desktop} />
-        <Services />
-        <Process />
-        <Factory desktop={desktop} />
-        <Stats />
+        <DropTest ready={ready} />
+        <Factory />
         <Faq />
         <Cta />
       </main>

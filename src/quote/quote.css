@@ -243,6 +243,10 @@
 .qfab__toast svg { color: var(--green); flex: none; }
 .qfab__toast.on { opacity: 1; transform: none; }
 
+/* botão Orçamento do menu */
+.qnav { gap: 10px; padding: 0 8px 0 18px; }
+.qnav__count { min-width: 32px; height: 32px; padding: 0 8px; border-radius: 999px; display: grid; place-items: center; background: var(--green); color: #fff; font-family: var(--mono); font-size: 14px; }
+
 /* botão "adicionar" nos cards */
 .add-btn {
   display: inline-flex;

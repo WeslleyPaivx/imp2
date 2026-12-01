@@ -1,4 +1,4 @@
-import { Plus, Package, Ruler, ArrowRight, FilePdf } from '@phosphor-icons/react'
+import { Plus, ArrowRight, FilePdf } from '@phosphor-icons/react'
 import { PAPERS } from '../catalog'
 import { useQuote } from '../quote/QuoteContext'
 import { responsive } from '../site'
@@ -21,8 +21,6 @@ export default function Catalog() {
             <a className="cat__pdf" href="/catalogo-impermapel-2026.pdf" download="Catalogo-Impermapel-2026.pdf" target="_blank" rel="noopener">
               <FilePdf size={20} weight="fill" /><span><b>Baixar catálogo em PDF</b><small>11 páginas · 1,7 MB</small></span>
             </a>
-            <span><Package size={20} /><span>Todos em <b>bobinas e resmas</b></span></span>
-            <span><Ruler size={20} /><span><b>Qualquer largura e gramatura</b>, mediante a conjugação</span></span>
           </div>
         </div>
 

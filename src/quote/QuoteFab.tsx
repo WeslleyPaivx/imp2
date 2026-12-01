@@ -18,8 +18,16 @@ export default function QuoteFab() {
     return () => { window.clearTimeout(t1); window.clearTimeout(t2) }
   }, [lastAdded]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 600)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   const count = items.length
-  const hidden = count === 0 || drawerOpen || !!picking
+  const hidden = (count === 0 && !scrolled) || drawerOpen || !!picking
   return (
     <div className={`qfab${hidden ? ' qfab--hidden' : ''}`}>
       <div className={`qfab__toast${toast ? ' on' : ''}`} role="status" aria-live="polite">
@@ -27,7 +35,7 @@ export default function QuoteFab() {
       </div>
       <button type="button" className={`qfab__btn${bump ? ' bump' : ''}`} onClick={() => openDrawer(true)} aria-label={`Ver orçamento com ${count} ${count === 1 ? 'item' : 'itens'}`}>
         <ClipboardText size={20} weight="bold" />
-        <span>Ver orçamento</span>
+        <span>{count ? 'Ver orçamento' : 'Orçamento'}</span>
         <b>{count}</b>
       </button>
     </div>

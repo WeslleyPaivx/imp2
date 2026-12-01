@@ -52,13 +52,6 @@ section[id] { scroll-margin-top: 40px; }
   color: var(--ink-strong);
 }
 .title .dim { color: var(--ink-dim); font-weight: 400; display: block; }
-.title .serif {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  color: var(--green);
-}
 .grad-green {
   background: linear-gradient(95deg, var(--green) 10%, var(--green-deep) 90%);
   -webkit-background-clip: text;

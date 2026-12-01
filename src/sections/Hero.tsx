@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { ArrowRight, ArrowDown, Package, Ruler, Truck } from '@phosphor-icons/react'
 import { WHATSAPP_URL, asset } from '../site'
 import { prefersReduced } from '../motion/env'
+import QuoteNavButton from '../quote/QuoteNavButton'
 import './Hero.css'
 
 type Props = { ready: boolean }
@@ -44,22 +45,6 @@ export default function Hero({ ready }: Props) {
     }
   }, [ready])
 
-  // parallax leve do vídeo enquanto o hero sai (só desktop)
-  useEffect(() => {
-    const el = stageRef.current
-    if (!el || prefersReduced()) return
-    let raf = 0
-    const frame = () => {
-      raf = 0
-      const p = window.innerWidth >= 901 ? Math.min(1, Math.max(0, window.scrollY / window.innerHeight)) : 0
-      el.style.setProperty('--p', p.toFixed(4))
-    }
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(frame) }
-    frame()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf) }
-  }, [])
-
   return (
     <section className="hero" aria-label="Impermapel">
       <div className="hero__media" ref={stageRef} aria-hidden>
@@ -76,25 +61,19 @@ export default function Hero({ ready }: Props) {
       <div className="checks hero__checks" aria-hidden>{Array.from({ length: 16 }).map((_, i) => <i key={i} />)}</div>
 
       <nav className="nav">
-        <a href="#" className="nav__logo" aria-label="Impermapel, início">
-          <img src={asset('logo-nav-branco.svg')} alt="Impermapel" width={621} height={282} />
-        </a>
         <div className="nav__pill glass-dark">
           <a href="#catalogo">Catálogo</a>
           <a href="#papel-glassine">Papel glassine</a>
           <a href="#processo">Processo</a>
         </div>
-        <a className="btn btn--light nav__cta" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-          Fale conosco
-          <span className="btn__dot"><ArrowRight size={16} weight="bold" /></span>
-        </a>
+        <QuoteNavButton className="nav__cta" />
       </nav>
 
       <div className="hero__content">
-        <img className="hero__logo hero-in" style={{ ['--d' as string]: '0ms' }} src={asset('logo-branco.svg')} alt="" width={621} height={305} />
+        <img className="hero__logo hero-in" style={{ ['--d' as string]: '0ms' }} src={asset('logo-branco.svg')} alt="Impermapel" width={621} height={305} />
         <h1 className="hero__title hero-in" style={{ ['--d' as string]: '60ms' }}>
           <span className="sr-only">Impermapel: </span>
-          O papel ideal para o seu <em>projeto.</em>
+          O papel ideal para o seu <span className="hero__accent">projeto.</span>
         </h1>
         <p className="hero__lead">
           Papéis especiais em bobinas e resmas, em qualquer largura e gramatura. Papel glassine resistente à água, seda, manilha, monolúcido e mais, direto da fábrica em Santana de Parnaíba (SP) para todo o Brasil.

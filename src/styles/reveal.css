@@ -1,15 +1,13 @@
 .reveal {
   opacity: 0;
-  filter: blur(15px);
-  transform: translateY(26px);
+  transform: translateY(22px);
   transition:
-    opacity 1.2s var(--ease),
-    filter 1.2s var(--ease),
-    transform 1.2s var(--ease);
+    opacity 1s var(--ease),
+    transform 1s var(--ease);
   transition-delay: var(--reveal-delay, 200ms);
   will-change: opacity, transform;
 }
-.reveal.in { opacity: 1; filter: blur(0); transform: none; }
+.reveal.in { opacity: 1; transform: none; }
 
 @media (max-width: 900px) {
   .reveal {
