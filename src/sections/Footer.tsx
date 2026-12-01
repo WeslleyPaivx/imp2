@@ -8,7 +8,9 @@ const COLS = [
   { t: 'Contato', links: [[`WhatsApp ${WHATSAPP_LABEL}`, WHATSAPP_URL], ['Perguntas frequentes', '#perguntas'], [EMAIL_COMERCIAL, `mailto:${EMAIL_COMERCIAL}`], [EMAIL_CONTATO, `mailto:${EMAIL_CONTATO}`]] },
 ]
 
-export default function Footer() {
+/** base = '' na página inicial; '/' nas páginas de política e termos (links voltam para a home). */
+export default function Footer({ base = '' }: { base?: string }) {
+  const fix = (h: string) => (h.startsWith('#') ? `${base}${h}` : h)
   return (
     <footer className="foot">
       <div className="foot__word" aria-hidden />
@@ -29,7 +31,7 @@ export default function Footer() {
                 <span className="label">{c.t}</span>
                 <ul>
                   {c.links.map(([l, h]) => (
-                    <li key={l}><a href={h} {...(h.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>{l}</a></li>
+                    <li key={l}><a href={fix(h)} {...(h.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>{l}</a></li>
                   ))}
                 </ul>
               </div>
@@ -43,6 +45,10 @@ export default function Footer() {
         <div className="foot__bottom">
           <span>© {new Date().getFullYear()} Impermapel Indústria e Comércio de Papéis Ltda</span>
           <span>CNPJ {CNPJ}</span>
+          <nav className="foot__legal" aria-label="Documentos">
+            <a href="/privacidade">Política de privacidade</a>
+            <a href="/termos">Termos de uso</a>
+          </nav>
         </div>
       </div>
     </footer>

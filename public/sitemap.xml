@@ -4,22 +4,23 @@
     <loc>https://imp-2-sepia.vercel.app/</loc>
     <lastmod>2026-12-01</lastmod>
     <image:image><image:loc>https://imp-2-sepia.vercel.app/og-image.jpg</image:loc></image:image>
-    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/produtos/glassine.webp</image:loc></image:image>
-    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/produtos/panetone.webp</image:loc></image:image>
-    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/produtos/monolucido.webp</image:loc></image:image>
-    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/produtos/seda.webp</image:loc></image:image>
-    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/produtos/strong.webp</image:loc></image:image>
-    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/produtos/bucha.webp</image:loc></image:image>
-    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/produtos/manilha.webp</image:loc></image:image>
-    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/bobina-branca.webp</image:loc></image:image>
-    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/resmas-kraft.webp</image:loc></image:image>
-    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/palete-frente.webp</image:loc></image:image>
-    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/palete-lateral.webp</image:loc></image:image>
+    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/produtos/glassine-720.webp</image:loc></image:image>
+    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/produtos/panetone-720.webp</image:loc></image:image>
+    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/produtos/monolucido-720.webp</image:loc></image:image>
+    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/produtos/seda-720.webp</image:loc></image:image>
+    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/produtos/strong-720.webp</image:loc></image:image>
+    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/produtos/bucha-720.webp</image:loc></image:image>
+    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/produtos/manilha-720.webp</image:loc></image:image>
+    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/fotos/bobina-branca-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/fotos/resmas-kraft-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://imp-2-sepia.vercel.app/media/fotos/palete-frente-960.webp</image:loc></image:image>
     <video:video>
-      <video:thumbnail_loc>https://imp-2-sepia.vercel.app/media/calandra-poster.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://imp-2-sepia.vercel.app/media/calandra-poster.webp</video:thumbnail_loc>
       <video:title>Calandra da Impermapel em funcionamento</video:title>
       <video:description>Cilindros da calandra prensando e alisando o papel na fábrica da Impermapel em Santana de Parnaíba (SP).</video:description>
       <video:content_loc>https://imp-2-sepia.vercel.app/media/calandra.mp4</video:content_loc>
     </video:video>
   </url>
+  <url><loc>https://imp-2-sepia.vercel.app/privacidade</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://imp-2-sepia.vercel.app/termos</loc><lastmod>2026-12-01</lastmod></url>
 </urlset>

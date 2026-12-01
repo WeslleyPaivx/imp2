@@ -5,6 +5,7 @@ export type CatalogItem = {
   line?: string
   name: string
   short: string
+  /** caminho base da foto, sem tamanho: existem -360.webp e -720.webp */
   photo?: string
   desc: string
   /** gramaturas confirmadas; vazio = sob consulta */
@@ -22,13 +23,13 @@ export const FORMATS = [
 export type FormatId = (typeof FORMATS)[number]['id']
 
 export const PAPERS: CatalogItem[] = [
-  { id: 'glassine', kind: 'papel', line: '01', name: 'Papel Glassine', short: 'Papel glassine', photo: 'media/produtos/glassine.webp', desc: 'Papel de acabamento liso e aparência translúcida, para projetos que pedem apresentação e características específicas de superfície.', grams: ['35 g', '40 g', '60 g'] },
-  { id: 'panetone', kind: 'papel', line: '02', name: 'Papel Panetone', short: 'Papel panetone', photo: 'media/produtos/panetone.webp', desc: 'Para embalagem de panetones e produtos de confeitaria, conforme a necessidade de apresentação e acondicionamento.', grams: [] },
-  { id: 'monolucido', kind: 'papel', line: '03', name: 'Papel Monolúcido', short: 'Papel monolúcido', photo: 'media/produtos/monolucido.webp', desc: 'Acabamento liso característico em uma das faces. Para diferentes projetos de conversão e embalagem.', grams: [] },
-  { id: 'seda', kind: 'papel', line: '04', name: 'Papel Seda', short: 'Papel seda', photo: 'media/produtos/seda.webp', desc: 'Papel leve para proteção, acondicionamento e apresentação de produtos. Calandrado: resistente à água.', grams: ['18 g', '20 g', '25 g'], badge: 'Resistente à água' },
-  { id: 'strong', kind: 'papel', line: '05', name: 'Papel Strong', short: 'Papel strong', photo: 'media/produtos/strong.webp', desc: 'Papel da linha Impermapel para necessidades específicas de embalagem e conversão, conforme a aplicação do cliente.', grams: [] },
-  { id: 'bucha', kind: 'papel', line: '06', name: 'Papel Bucha', short: 'Papel bucha', photo: 'media/produtos/bucha.webp', desc: 'Para aplicações específicas, de acordo com o uso pretendido e as necessidades do processo do cliente.', grams: [] },
-  { id: 'manilha', kind: 'papel', line: '07', name: 'Papel Manilha', short: 'Papel manilha', photo: 'media/produtos/manilha.webp', desc: 'Para soluções de embalagem e acondicionamento, conforme o projeto e a aplicação desejada.', grams: ['35 g', '40 g', '60 g'] },
+  { id: 'glassine', kind: 'papel', line: '01', name: 'Papel Glassine', short: 'Papel glassine', photo: 'media/produtos/glassine', desc: 'Papel de acabamento liso e aparência translúcida, para projetos que pedem apresentação e características específicas de superfície.', grams: ['35 g', '40 g', '60 g'] },
+  { id: 'panetone', kind: 'papel', line: '02', name: 'Papel Panetone', short: 'Papel panetone', photo: 'media/produtos/panetone', desc: 'Para embalagem de panetones e produtos de confeitaria, conforme a necessidade de apresentação e acondicionamento.', grams: [] },
+  { id: 'monolucido', kind: 'papel', line: '03', name: 'Papel Monolúcido', short: 'Papel monolúcido', photo: 'media/produtos/monolucido', desc: 'Acabamento liso característico em uma das faces. Para diferentes projetos de conversão e embalagem.', grams: [] },
+  { id: 'seda', kind: 'papel', line: '04', name: 'Papel Seda', short: 'Papel seda', photo: 'media/produtos/seda', desc: 'Papel leve para proteção, acondicionamento e apresentação de produtos. Calandrado: resistente à água.', grams: ['18 g', '20 g', '25 g'], badge: 'Resistente à água' },
+  { id: 'strong', kind: 'papel', line: '05', name: 'Papel Strong', short: 'Papel strong', photo: 'media/produtos/strong', desc: 'Papel da linha Impermapel para necessidades específicas de embalagem e conversão, conforme a aplicação do cliente.', grams: [] },
+  { id: 'bucha', kind: 'papel', line: '06', name: 'Papel Bucha', short: 'Papel bucha', photo: 'media/produtos/bucha', desc: 'Para aplicações específicas, de acordo com o uso pretendido e as necessidades do processo do cliente.', grams: [] },
+  { id: 'manilha', kind: 'papel', line: '07', name: 'Papel Manilha', short: 'Papel manilha', photo: 'media/produtos/manilha', desc: 'Para soluções de embalagem e acondicionamento, conforme o projeto e a aplicação desejada.', grams: ['35 g', '40 g', '60 g'] },
 ]
 
 export const OTHER: CatalogItem = { id: 'outro', kind: 'papel', name: 'Outro papel ou medida especial', short: 'Outro papel (especificar)', desc: 'Descreva o papel, a largura e a gramatura que você precisa.', grams: [] }

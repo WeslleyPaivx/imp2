@@ -10,8 +10,8 @@
   /* texto */
   --ink: #425034;
   --ink-strong: #2b3820;
-  --ink-dim: #636c58;
-  --ink-faint: #899180;
+  --ink-dim: #525b46;
+  --ink-faint: #5c6551;
   --line: rgba(43, 56, 32, 0.12);
   --line-strong: rgba(43, 56, 32, 0.2);
 
@@ -19,7 +19,8 @@
   --green: #52683c;
   --green-deep: #3b4c2b;
   --green-ink: #2e3b21;
-  --green-light: #67934a;
+  --green-light: #67934a; /* decorativo (xadrez) */
+  --green-text: #4a7232; /* verde claro com contraste para texto */
   --khaki: #8a946b;
   --leaf: #a8c97f;
   --kraft: #c29a6b;

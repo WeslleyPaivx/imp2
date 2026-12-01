@@ -3,6 +3,7 @@ import { X, Trash, Plus, Minus, WhatsappLogo, Package, CheckCircle, ArrowRight }
 import { useQuote } from './QuoteContext'
 import { buildMessage, whatsappLink } from './message'
 import Overlay from './Overlay'
+import { track } from '../analytics'
 
 const maskPhone = (v: string) => {
   const d = v.replace(/\D/g, '').slice(0, 11)
@@ -29,6 +30,7 @@ export default function QuoteDrawer() {
     setTried(true)
     if (!valid) { if (!nameOk) nameRef.current?.focus(); return }
     const url = whatsappLink(buildMessage(items, client))
+    track('generate_lead', { method: 'orcamento_whatsapp', items: items.length, products: items.map((i) => i.productId).join(',') })
     const w = window.open(url, '_blank', 'noopener')
     if (!w) window.location.href = url
     setSent(true)

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { asset } from '../site'
+import { asset, responsive } from '../site'
 import { prefersReduced } from '../motion/env'
 import './Factory.css'
 
@@ -78,7 +78,7 @@ export default function Factory({ desktop }: { desktop: boolean }) {
             <video
               ref={video}
               src={asset('media/calandra.mp4')}
-              poster={asset('media/calandra-poster.jpg')}
+              poster={asset('media/calandra-poster.webp')}
               muted
               loop
               playsInline
@@ -92,12 +92,12 @@ export default function Factory({ desktop }: { desktop: boolean }) {
 
       <div className="wrap fab__photos">
         {[
-          ['media/bobina-branca.webp', 'Bobina de papel branco passando pela rebobinadeira', 'Rebobinadeira'],
-          ['media/resmas-kraft.webp', 'Resmas embaladas em kraft sobre palete', 'Resmas embaladas'],
-          ['media/palete-frente.webp', 'Palete de papel pronto para envio', 'Palete pronto'],
+          ['media/fotos/bobina-branca', 'Bobina de papel branco passando pela rebobinadeira', 'Rebobinadeira'],
+          ['media/fotos/resmas-kraft', 'Resmas embaladas em kraft sobre palete', 'Resmas embaladas'],
+          ['media/fotos/palete-frente', 'Palete de papel pronto para envio', 'Palete pronto'],
         ].map(([src, alt, cap], i) => (
           <figure className="fab__photo reveal" key={src} style={{ ['--reveal-delay' as string]: `${120 + i * 120}ms` }}>
-            <img src={asset(src)} alt={alt} loading="lazy" decoding="async" />
+            <img {...responsive(src, [320, 480, 960])} sizes={i === 0 ? '(max-width: 900px) 92vw, 440px' : '(max-width: 900px) 45vw, 440px'} alt={alt} width={480} height={408} loading="lazy" decoding="async" />
             <figcaption>{cap}</figcaption>
           </figure>
         ))}

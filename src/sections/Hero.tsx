@@ -79,7 +79,7 @@ export default function Hero({ onReady, ready }: Props) {
           ref={videoRef}
           className="hero__video"
           src={asset('media/gota-cinza.mp4')}
-          poster={asset('media/gota-cinza-poster.jpg')}
+          poster={asset('media/gota-cinza-poster.webp')}
           muted
           playsInline
           preload="auto"

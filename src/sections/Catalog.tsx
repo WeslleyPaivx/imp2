@@ -1,7 +1,7 @@
 import { ArrowsClockwise, Rows, Plus, Package, Ruler, ArrowRight } from '@phosphor-icons/react'
 import { PAPERS } from '../catalog'
 import { useQuote } from '../quote/QuoteContext'
-import { asset } from '../site'
+import { responsive } from '../site'
 import './Catalog.css'
 
 const SHEETS = [
@@ -33,7 +33,7 @@ export default function Catalog() {
           {PAPERS.map((p, i) => (
             <article className="pcard reveal" key={p.id} style={{ ['--reveal-delay' as string]: `${80 + (i % 4) * 90}ms` }}>
               <button type="button" className="pcard__photo" onClick={() => pick(p.id)} aria-label={`Adicionar ${p.name} ao orçamento`}>
-                <img src={asset(p.photo!)} alt={`${p.name}`} width={800} height={800} loading="lazy" decoding="async" />
+                <img {...responsive(p.photo!, [240, 360, 720])} sizes="(max-width: 600px) 45vw, (max-width: 1180px) 44vw, 330px" alt={p.name} width={360} height={360} loading="lazy" decoding="async" />
                 {p.badge && <span className="pcard__badge">{p.badge}</span>}
               </button>
               <div className="pcard__body">

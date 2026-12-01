@@ -15,5 +15,14 @@ export const MAPS_URL =
   encodeURIComponent('Rua Vitória, 220, Jardim Santa Marta, Santana de Parnaíba - SP, 06529-200')
 export const CNPJ = '51.483.348/0001-18'
 
+/** ID de medição do Google Analytics 4 (começa com G-). Vazio = Analytics desligado. */
+export const GA_ID = ''
+
+/** src e srcset de uma foto gerada em várias larguras (base-<w>.webp); src = a do meio. */
+export const responsive = (base: string, widths: number[]) => ({
+  src: asset(`${base}-${widths[Math.min(1, widths.length - 1)]}.webp`),
+  srcSet: widths.map((w) => `${asset(`${base}-${w}.webp`)} ${w}w`).join(', '),
+})
+
 /** Caminho de um arquivo de /public, funciona em qualquer pasta da hospedagem. */
 export const asset = (p: string) => `${import.meta.env.BASE_URL}${p.replace(/^\//, '')}`

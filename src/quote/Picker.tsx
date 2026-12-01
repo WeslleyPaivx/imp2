@@ -64,7 +64,7 @@ function PickerForm({ id, onDone, onAdd }: { id: string; onDone: () => void; onA
   return (
     <form className="pk" onSubmit={submit}>
       <header className="pk__head">
-        {p.photo ? <img className="pk__photo" src={asset(p.photo)} alt="" width={64} height={64} /> : <div className="pk__swatch tone-servico" aria-hidden><i /><i /></div>}
+        {p.photo ? <img className="pk__photo" src={asset(`${p.photo}-360.webp`)} alt="" width={64} height={64} /> : <div className="pk__swatch tone-servico" aria-hidden><i /><i /></div>}
         <div>
           <span className="label">{isService ? 'Serviço' : 'Papel'}</span>
           <h2>{p.name}</h2>

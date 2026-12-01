@@ -17,6 +17,7 @@ import './quote/quote.css'
 import { useReveal } from './motion/useReveal'
 import { useSmoothScroll } from './motion/useSmoothScroll'
 import { isDesktop } from './motion/env'
+import { trackWhatsappClicks } from './analytics'
 
 export default function App() {
   const [ready, setReady] = useState(false)
@@ -49,6 +50,8 @@ export default function App() {
     window.addEventListener('resize', onResize, { passive: true })
     return () => window.removeEventListener('resize', onResize)
   }, [])
+
+  useEffect(() => trackWhatsappClicks(), [])
 
   useReveal(ready, desktop)
   useSmoothScroll(ready)

@@ -1,12 +1,20 @@
 import { renderToString } from 'react-dom/server'
 import App from './App'
+import LegalPage from './legal/LegalPage'
+import { DOCS } from './legal/content'
 import { FAQ } from './faq'
 import { PAPERS, SERVICES } from './catalog'
 import { SITE_URL, WHATSAPP_NUMBER, EMAIL_COMERCIAL, CNPJ, WHATSAPP_URL } from './site'
+export { GA_ID } from './site'
 
 /** HTML da página para o Google ler sem precisar rodar o JavaScript. */
 export function render() {
   return renderToString(<App />)
+}
+
+/** HTML das páginas de política e termos. */
+export function renderLegal(slug: 'privacidade' | 'termos') {
+  return renderToString(<LegalPage doc={DOCS[slug]} />)
 }
 
 /** Dados estruturados (schema.org) da Impermapel. Só informações confirmadas. */
@@ -53,7 +61,7 @@ export function jsonLd() {
             '@type': 'Product',
             name: p.name,
             description: p.desc + (p.grams.length ? ` Gramaturas: ${p.grams.join(', ')}/m².` : '') + ' Em bobinas ou resmas.',
-            image: `${SITE_URL}${p.photo}`,
+            image: `${SITE_URL}${p.photo}-720.webp`,
             brand: { '@type': 'Brand', name: 'Impermapel' },
           },
         })),

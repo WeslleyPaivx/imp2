@@ -131,7 +131,7 @@
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   color: var(--leaf);
 }
-.hero__facts span { display: flex; flex-direction: column; font-size: 13.5px; color: rgba(255, 255, 255, 0.6); line-height: 1.4; }
+.hero__facts span { display: flex; flex-direction: column; font-size: 13.5px; color: rgba(255, 255, 255, 0.72); line-height: 1.4; }
 .hero__facts b { font-size: 15px; font-weight: 600; color: #fff; }
 
 .hero__scroll {
@@ -146,14 +146,14 @@
   font-family: var(--serif);
   font-style: italic;
   font-size: 18px;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.72);
 }
 .hero__scroll i {
   position: relative;
   width: 1px;
   height: 54px;
   background: linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)) center top / 1px calc(100% - 8px) no-repeat;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.72);
 }
 .hero__scroll i svg { position: absolute; bottom: -2px; left: -6px; }
 

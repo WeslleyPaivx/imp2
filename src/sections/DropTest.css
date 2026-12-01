@@ -207,7 +207,7 @@
   transform: translateY(4px);
 }
 .dt-status::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
-.dt-status--bad { color: #8a7650; }
+.dt-status--bad { color: #7a6642; }
 .dt-status--bad::before { background: #b39a66; }
 .dt-status--good { color: var(--green-deep); }
 .dt-status--good::before { background: var(--green); }
