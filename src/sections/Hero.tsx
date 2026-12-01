@@ -81,7 +81,7 @@ export default function Hero({ ready }: Props) {
         </a>
         <div className="nav__pill glass-dark">
           <a href="#catalogo">Catálogo</a>
-          <a href="#papel-seda">Papel seda</a>
+          <a href="#papel-manteiga">Papel manteiga</a>
           <a href="#processo">Processo</a>
         </div>
         <a className="btn btn--light nav__cta" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
@@ -97,7 +97,7 @@ export default function Hero({ ready }: Props) {
           O papel ideal para o seu <em>projeto.</em>
         </h1>
         <p className="hero__lead">
-          Papéis especiais em bobinas e resmas, em qualquer largura e gramatura. Papel seda resistente à água, glassine, manilha, monolúcido e mais, direto da fábrica em Santana de Parnaíba (SP) para todo o Brasil.
+          Papéis especiais em bobinas e resmas, em qualquer largura e gramatura. Papel manteiga impermeável, seda, manilha, monolúcido e mais, direto da fábrica em Santana de Parnaíba (SP) para todo o Brasil.
         </p>
         <div className="hero__ctas hero-in" style={{ ['--d' as string]: '320ms' }}>
           <a className="btn btn--light" href="#catalogo">

@@ -5,7 +5,7 @@ import { FAQ } from '../faq'
 export function productFaq(p: CatalogItem) {
   const n = p.short
   const list: { q: string; a: string }[] = []
-  if (p.id === 'seda') list.push(FAQ[0])
+  if (p.id === 'manteiga') list.push(FAQ[0])
   list.push({
     q: `Quais gramaturas do ${n} estão disponíveis?`,
     a: p.grams.length
