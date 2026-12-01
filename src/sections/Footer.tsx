@@ -3,7 +3,7 @@ import { WHATSAPP_URL, WHATSAPP_LABEL, EMAIL_COMERCIAL, EMAIL_CONTATO, ENDERECO,
 import './Footer.css'
 
 const COLS = [
-  { t: 'Produtos', links: [['Papel manteiga impermeável', '/papel-manteiga'], ['Papel seda', '/papel-seda'], ['Papel manilha', '/papel-manilha'], ['Papel monolúcido', '/papel-monolucido'], ['Papel panetone', '/papel-panetone'], ['Papel strong', '/papel-strong'], ['Papel bucha', '/papel-bucha'], ['Catálogo em PDF', '/catalogo-impermapel-2026.pdf']] },
+  { t: 'Produtos', links: [['Papel manteiga resistente à água', '/papel-manteiga'], ['Papel seda', '/papel-seda'], ['Papel manilha', '/papel-manilha'], ['Papel monolúcido', '/papel-monolucido'], ['Papel panetone', '/papel-panetone'], ['Papel strong', '/papel-strong'], ['Papel bucha', '/papel-bucha'], ['Catálogo em PDF', '/catalogo-impermapel-2026.pdf']] },
   { t: 'Serviços', links: [['Calandragem', '#processo'], ['Rebobinamento', '#processo'], ['Corte sob medida', '#catalogo'], ['Entrega no Brasil', '#processo']] },
   { t: 'Contato', links: [[`WhatsApp ${WHATSAPP_LABEL}`, WHATSAPP_URL], ['Perguntas frequentes', '#perguntas'], [EMAIL_COMERCIAL, `mailto:${EMAIL_COMERCIAL}`], [EMAIL_CONTATO, `mailto:${EMAIL_CONTATO}`]] },
 ]
@@ -18,7 +18,7 @@ export default function Footer({ base = '' }: { base?: string }) {
         <div className="foot__top">
           <div className="foot__brand">
             <img src={asset('logo-branco.svg')} alt="Impermapel Indústria e Comércio de Papéis" width={621} height={305} />
-            <p>Papéis especiais em bobinas e resmas, em qualquer largura e gramatura. Papel manteiga impermeável, calandragem e rebobinamento, para todo o Brasil.</p>
+            <p>Papéis especiais em bobinas e resmas, em qualquer largura e gramatura. Papel manteiga resistente à água, calandragem e rebobinamento, para todo o Brasil.</p>
             <div className="foot__social">
               <a className="glass-dark" href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="WhatsApp"><WhatsappLogo size={20} /></a>
               <a className="glass-dark" href={`mailto:${EMAIL_COMERCIAL}`} aria-label="E-mail"><EnvelopeSimple size={20} /></a>

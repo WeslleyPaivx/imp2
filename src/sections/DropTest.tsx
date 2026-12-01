@@ -14,7 +14,7 @@ const SPECS: [string, string][] = [
   ['Pacote 50×70', '400 folhas'],
   ['Sob medida', 'Sob consulta'],
 ]
-const DESC = 'Papel manteiga impermeável (glassine) calandrado: liso e translúcido, com a superfície mais fechada. A água fica por cima e demora muito mais para entrar na fibra.'
+const DESC = 'Papel manteiga resistente à água (glassine), calandrado: liso e translúcido, com a superfície mais fechada. A água fica por cima e demora muito mais para entrar na fibra.'
 
 export default function DropTest({ ready, desktop }: { ready: boolean; desktop: boolean }) {
   const stage = useRef<HTMLDivElement>(null)
@@ -66,13 +66,13 @@ export default function DropTest({ ready, desktop }: { ready: boolean; desktop: 
     <section className="seda" id="papel-manteiga">
       <div className="seda__inner">
         <div className="seda__text">
-          <span className="label label--green reveal">Papel manteiga impermeável</span>
+          <span className="label label--green reveal">Papel manteiga resistente à água</span>
           <h2 className="title seda__title reveal" style={{ ['--reveal-delay' as string]: '120ms' }}>
             <span className="dim">Papel manteiga que</span>
             segura a água.
           </h2>
           <p className="reveal" style={{ ['--reveal-delay' as string]: '220ms' }}>
-            Nosso papel manteiga impermeável passa pela <b>calandra</b>: uma sequência de cilindros que prensa e alisa a folha. A superfície fica mais fechada e a água demora muito mais para entrar.
+            Nosso papel manteiga passa pela <b>calandra</b>: uma sequência de cilindros que prensa e alisa a folha. A superfície fica mais fechada e a água demora muito mais para entrar.
           </p>
           <p className="seda__more reveal" style={{ ['--reveal-delay' as string]: '300ms' }}>
             Vem nas gramaturas 35, 40 e 60 g, em bobinas ou resmas no formato padrão ou cortadas sob medida.
@@ -115,7 +115,7 @@ export default function DropTest({ ready, desktop }: { ready: boolean; desktop: 
                   <span className="dt-drop" />
                 </div>
                 <figcaption>
-                  <span className="dt-name">Manteiga impermeável Impermapel</span>
+                  <span className="dt-name">Manteiga resistente à água Impermapel</span>
                   <span className="dt-status dt-status--good">A gota continua em cima</span>
                 </figcaption>
               </figure>

@@ -97,7 +97,7 @@ export default function Hero({ ready }: Props) {
           O papel ideal para o seu <em>projeto.</em>
         </h1>
         <p className="hero__lead">
-          Papéis especiais em bobinas e resmas, em qualquer largura e gramatura. Papel manteiga impermeável, seda, manilha, monolúcido e mais, direto da fábrica em Santana de Parnaíba (SP) para todo o Brasil.
+          Papéis especiais em bobinas e resmas, em qualquer largura e gramatura. Papel manteiga resistente à água, seda, manilha, monolúcido e mais, direto da fábrica em Santana de Parnaíba (SP) para todo o Brasil.
         </p>
         <div className="hero__ctas hero-in" style={{ ['--d' as string]: '320ms' }}>
           <a className="btn btn--light" href="#catalogo">
