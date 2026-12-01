@@ -10,6 +10,11 @@ import Cta from './sections/Cta'
 import Faq from './sections/Faq'
 import Footer from './sections/Footer'
 import Loader from './sections/Loader'
+import { QuoteProvider } from './quote/QuoteContext'
+import Picker from './quote/Picker'
+import QuoteDrawer from './quote/QuoteDrawer'
+import QuoteFab from './quote/QuoteFab'
+import './quote/quote.css'
 import { useReveal } from './motion/useReveal'
 import { useSmoothScroll } from './motion/useSmoothScroll'
 import { isDesktop } from './motion/env'
@@ -50,7 +55,7 @@ export default function App() {
   useSmoothScroll(ready)
 
   return (
-    <>
+    <QuoteProvider>
       <div className="grain" aria-hidden />
       <Loader done={ready} />
       <main>
@@ -65,6 +70,9 @@ export default function App() {
         <Cta />
       </main>
       <Footer />
-    </>
+      <QuoteFab />
+      <Picker />
+      <QuoteDrawer />
+    </QuoteProvider>
   )
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowCounterClockwise, Drop, Stack, Scissors } from '@phosphor-icons/react'
+import { ArrowCounterClockwise, Drop, Stack, Scissors, Plus } from '@phosphor-icons/react'
+import { useQuote } from '../quote/QuoteContext'
 import { useInView } from '../motion/useInView'
 import { useTypewriter } from '../motion/useTypewriter'
 import { prefersReduced } from '../motion/env'
@@ -20,6 +21,7 @@ export default function DropTest({ ready, desktop }: { ready: boolean; desktop: 
   const card = useRef<HTMLDivElement>(null)
   const inView = useInView(stage, ready)
   const [run, setRun] = useState(0) // muda a cada repetição do teste
+  const { pick } = useQuote()
 
   const typeRoot = useRef<HTMLParagraphElement>(null)
   const typed = useRef<HTMLSpanElement>(null)
@@ -64,7 +66,7 @@ export default function DropTest({ ready, desktop }: { ready: boolean; desktop: 
     <section className="seda" id="papel-seda">
       <div className="seda__inner">
         <div className="seda__text">
-          <span className="label label--green reveal">Carro-chefe</span>
+          <span className="label label--green reveal">Papel seda</span>
           <h2 className="title seda__title reveal" style={{ ['--reveal-delay' as string]: '120ms' }}>
             <span className="dim">Papel seda que</span>
             segura a água.
@@ -78,6 +80,9 @@ export default function DropTest({ ready, desktop }: { ready: boolean; desktop: 
           <p className="seda__more reveal" style={{ ['--reveal-delay' as string]: '380ms' }}>
             Faça o teste ao lado: a mesma gota, dois papéis.
           </p>
+          <button type="button" className="add-btn seda__add reveal" style={{ ['--reveal-delay' as string]: '440ms' }} onClick={() => pick('seda')}>
+            <Plus size={16} weight="bold" /> Adicionar papel seda ao orçamento
+          </button>
         </div>
 
         <div className={`dt-stage${inView ? ' on' : ''}`} ref={stage}>

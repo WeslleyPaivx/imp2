@@ -100,8 +100,8 @@ export default function Hero({ onReady, ready }: Props) {
           O papel <span className="serif">segura.</span>
         </p>
         <div className="hero__ctas reveal" style={{ ['--reveal-delay' as string]: '150ms' }}>
-          <a className="btn btn--dark" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-            Pedir orçamento
+          <a className="btn btn--dark" href="#produtos">
+            Montar orçamento
             <span className="btn__dot"><ArrowRight size={16} weight="bold" /></span>
           </a>
           <a className="btn btn--glass glass" href="#produtos">Ver produtos</a>

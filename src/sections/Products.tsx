@@ -1,12 +1,7 @@
-import { ArrowsClockwise, Rows } from '@phosphor-icons/react'
+import { ArrowsClockwise, Rows, Plus } from '@phosphor-icons/react'
+import { PAPERS } from '../catalog'
+import { useQuote } from '../quote/QuoteContext'
 import './Products.css'
-
-const PRODUCTS = [
-  { tone: 'seda', tag: 'Carro-chefe', name: 'Papel seda resistente à água', desc: 'Calandrado na nossa fábrica. A água demora muito mais para entrar.', grams: ['18 g', '20 g', '25 g'] },
-  { tone: 'manteiga', name: 'Manteiga · Manilha · Glass · Manteca', desc: 'A linha completa de papéis finos, em três gramaturas.', grams: ['35 g', '40 g', '60 g'] },
-  { tone: 'kraft', name: 'Papel kraft', desc: 'Gramatura e formato sob consulta.', grams: ['sob consulta'] },
-  { tone: 'panetone', name: 'Papel para panetone', desc: 'Gramatura e formato sob consulta.', grams: ['sob consulta'] },
-]
 
 const FORMATS = [
   { w: 70, h: 100, label: '70 × 100 cm' },
@@ -15,6 +10,7 @@ const FORMATS = [
 ]
 
 export default function Products() {
+  const { pick } = useQuote()
   return (
     <section className="prod" id="produtos">
       <div className="wrap">
@@ -30,13 +26,15 @@ export default function Products() {
         </div>
 
         <div className="prod__grid">
-          {PRODUCTS.map((p, i) => (
-            <article className={`pc tone-${p.tone} reveal`} key={p.name} style={{ ['--reveal-delay' as string]: `${120 + i * 110}ms` }}>
+          {PAPERS.map((p, i) => (
+            <article className={`pc tone-${p.tone} reveal`} key={p.id} style={{ ['--reveal-delay' as string]: `${120 + i * 110}ms` }}>
               <div className="pc__stack" aria-hidden><i /><i /><i /><i /></div>
-              {p.tag && <span className="pc__tag">{p.tag}</span>}
               <h3>{p.name}</h3>
               <p>{p.desc}</p>
-              <div className="pc__grams">{p.grams.map((g) => <span key={g}>{g}</span>)}</div>
+              <div className="pc__grams">{(p.grams.length ? p.grams : ['sob consulta']).map((g) => <span key={g}>{g}</span>)}</div>
+              <button type="button" className="add-btn pc__add" onClick={() => pick(p.id)}>
+                <Plus size={16} weight="bold" /> Adicionar ao orçamento
+              </button>
             </article>
           ))}
         </div>
@@ -68,6 +66,7 @@ export default function Products() {
               <div>
                 <h3>Calandragem de papel</h3>
                 <p>Passamos o papel pelos cilindros da calandra para deixar a folha mais lisa e fechada.</p>
+                <button type="button" className="qd__link service__add" onClick={() => pick('calandragem')}><Plus size={14} weight="bold" /> Incluir no orçamento</button>
               </div>
             </div>
             <div className="service">
@@ -75,6 +74,7 @@ export default function Products() {
               <div>
                 <h3>Rebobinamento</h3>
                 <p>Bobinas rebobinadas na largura e no peso que a sua produção usa. Mínimo de 1.000 kg.</p>
+                <button type="button" className="qd__link service__add" onClick={() => pick('rebobinamento')}><Plus size={14} weight="bold" /> Incluir no orçamento</button>
               </div>
             </div>
           </div>

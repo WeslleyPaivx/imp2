@@ -17,6 +17,7 @@
 .seda__text p { color: var(--ink-dim); font-size: 16.5px; line-height: 1.7; }
 .seda__text p + p { margin-top: 16px; }
 .seda__text b { color: var(--ink-strong); }
+.seda__add { margin-top: 28px; }
 
 /* ---------- mockup do teste ---------- */
 .dt-stage { perspective: 1400px; }

@@ -1,8 +1,10 @@
-import { ArrowRight, EnvelopeSimple } from '@phosphor-icons/react'
-import { WHATSAPP_URL, EMAIL_URL, asset } from '../site'
+import { ArrowRight, WhatsappLogo } from '@phosphor-icons/react'
+import { WHATSAPP_URL, asset } from '../site'
+import { useQuote } from '../quote/QuoteContext'
 import './Cta.css'
 
 export default function Cta() {
+  const { openDrawer, items } = useQuote()
   return (
     <section className="cta" id="contato">
       <div className="wrap">
@@ -11,15 +13,22 @@ export default function Cta() {
           <img className="cta__logo reveal" src={asset('logo-nav-claro.svg')} alt="Impermapel" width={621} height={288} style={{ ['--reveal-delay' as string]: '0ms' }} />
           <h2 className="cta__title reveal" style={{ ['--reveal-delay' as string]: '100ms' }}>Peça seu orçamento.</h2>
           <p className="cta__text reveal" style={{ ['--reveal-delay' as string]: '200ms' }}>
-            Diga o papel, a gramatura, o formato e a quantidade. A gente responde pelo WhatsApp.
+            Escolha os papéis, a gramatura, o formato e a quantidade. A ficha do pedido vai pronta para o nosso WhatsApp.
           </p>
           <div className="cta__buttons reveal" style={{ ['--reveal-delay' as string]: '300ms' }}>
-            <a className="btn btn--light" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-              Chamar no WhatsApp
-              <span className="btn__dot"><ArrowRight size={16} weight="bold" /></span>
-            </a>
-            <a className="btn btn--glass glass-dark" href={EMAIL_URL}>
-              <EnvelopeSimple size={18} /> Enviar e-mail
+            {items.length > 0 ? (
+              <button type="button" className="btn btn--light" onClick={() => openDrawer(true)}>
+                Ver meu orçamento ({items.length})
+                <span className="btn__dot"><ArrowRight size={16} weight="bold" /></span>
+              </button>
+            ) : (
+              <a className="btn btn--light" href="#produtos">
+                Montar orçamento
+                <span className="btn__dot"><ArrowRight size={16} weight="bold" /></span>
+              </a>
+            )}
+            <a className="btn btn--glass glass-dark" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+              <WhatsappLogo size={18} /> Falar no WhatsApp
             </a>
           </div>
           <hr className="reveal" style={{ ['--reveal-delay' as string]: '380ms' }} />
