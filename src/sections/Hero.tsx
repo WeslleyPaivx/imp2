@@ -61,6 +61,9 @@ export default function Hero({ ready }: Props) {
       <div className="checks hero__checks" aria-hidden>{Array.from({ length: 16 }).map((_, i) => <i key={i} />)}</div>
 
       <nav className="nav">
+        <a href="#" className="nav__logo" aria-label="Impermapel, início">
+          <img src={asset('logo-nav-branco.svg')} alt="Impermapel" width={621} height={282} />
+        </a>
         <div className="nav__pill glass-dark">
           <a href="#catalogo">Catálogo</a>
           <a href="#papel-glassine">Papel glassine</a>
