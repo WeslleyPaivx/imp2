@@ -24,7 +24,7 @@ img, video, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 h1, h2, h3, p { margin: 0; }
-::selection { background: var(--green); color: #fff; }
+::selection { background: var(--green-light); color: #fff; }
 
 section[id] { scroll-margin-top: 40px; }
 
@@ -72,7 +72,7 @@ section[id] { scroll-margin-top: 40px; }
   inset: 0;
   z-index: 50;
   pointer-events: none;
-  opacity: 0.22;
+  opacity: 0.16;
   mix-blend-mode: multiply;
   background-size: 160px;
   background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.8'%20numOctaves='3'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='saturate'%20values='0'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23n)'/%3E%3C/svg%3E");
@@ -94,12 +94,12 @@ section[id] { scroll-margin-top: 40px; }
 }
 .btn:active { transform: translateY(1px); }
 .btn--dark {
-  background: linear-gradient(180deg, #808b68, var(--green));
-  color: #fbf8f0;
-  box-shadow: 0 10px 26px rgba(77, 87, 57, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  background: linear-gradient(180deg, #607a47, var(--green));
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(46, 59, 33, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
-.btn--dark:hover { background: linear-gradient(180deg, #76815e, #66714f); box-shadow: 0 14px 32px rgba(77, 87, 57, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
-.btn--dark .btn__dot { background: #fbf8f0; color: var(--green-deep); }
+.btn--dark:hover { background: linear-gradient(180deg, #57703f, #475c33); box-shadow: 0 14px 32px rgba(46, 59, 33, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+.btn--dark .btn__dot { background: #fff; color: var(--green-deep); }
 .btn__dot {
   width: 38px;
   height: 38px;
@@ -112,9 +112,24 @@ section[id] { scroll-margin-top: 40px; }
 }
 .btn:hover .btn__dot { transform: translateX(2px) rotate(-8deg); }
 .btn--glass { padding: 0 24px; }
-.btn--light { background: #f6f3ea; color: var(--ink-strong); }
+.btn--light { background: #fff; color: var(--ink-strong); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18); }
 .btn--light .btn__dot { background: var(--green); }
 
 @media (max-width: 900px) {
   .btn { height: 50px; }
 }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* xadrez de quadrados, assinatura do catálogo Impermapel */
+.checks {
+  --sq: 30px;
+  display: grid;
+  grid-template-columns: repeat(2, var(--sq));
+  grid-auto-rows: var(--sq);
+  pointer-events: none;
+}
+.checks i:nth-child(4n + 1) { background: var(--green-light); }
+.checks i:nth-child(4n + 2) { background: transparent; }
+.checks i:nth-child(4n + 3) { background: transparent; }
+.checks i:nth-child(4n + 4) { background: var(--khaki); }

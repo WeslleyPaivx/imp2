@@ -1,37 +1,42 @@
-/** Catálogo da Impermapel: usado nos cards de produto e no orçamento. Só dados confirmados. */
-export type Tone = 'seda' | 'manteiga' | 'kraft' | 'panetone'
-
+/** Catálogo de papéis Impermapel 2026: usado na seção Catálogo e no orçamento. Só dados confirmados. */
 export type CatalogItem = {
   id: string
   kind: 'papel' | 'servico'
+  line?: string
   name: string
   short: string
-  tone?: Tone
+  photo?: string
   desc: string
-  /** gramaturas fixas; vazio = sob consulta (campo livre) */
+  /** gramaturas confirmadas; vazio = sob consulta */
   grams: string[]
+  badge?: string
 }
 
 export const FORMATS = [
-  { id: '50x70', label: '50 × 70 cm', note: '400 folhas por pacote' },
-  { id: '25x35', label: '25 × 35 cm' },
-  { id: '70x100', label: '70 × 100 cm' },
-  { id: 'medida', label: 'Sob medida' },
+  { id: '50x70', label: 'Resma 50 × 70 cm', note: '400 folhas por pacote' },
+  { id: '25x35', label: 'Resma 25 × 35 cm' },
+  { id: '70x100', label: 'Resma 70 × 100 cm' },
+  { id: 'medida', label: 'Resma sob medida' },
   { id: 'bobina', label: 'Bobina' },
 ] as const
 export type FormatId = (typeof FORMATS)[number]['id']
 
 export const PAPERS: CatalogItem[] = [
-  { id: 'seda', kind: 'papel', tone: 'seda', name: 'Papel seda resistente à água', short: 'Papel seda resistente à água', desc: 'Calandrado na nossa fábrica. A água demora muito mais para entrar.', grams: ['18 g', '20 g', '25 g'] },
-  { id: 'manteiga', kind: 'papel', tone: 'manteiga', name: 'Manteiga · Manilha · Glass · Manteca', short: 'Papel manteiga / manilha / glass / manteca', desc: 'A linha completa de papéis finos, em três gramaturas.', grams: ['35 g', '40 g', '60 g'] },
-  { id: 'kraft', kind: 'papel', tone: 'kraft', name: 'Papel kraft', short: 'Papel kraft', desc: 'Gramatura e formato sob consulta.', grams: [] },
-  { id: 'panetone', kind: 'papel', tone: 'panetone', name: 'Papel para panetone', short: 'Papel para panetone', desc: 'Gramatura e formato sob consulta.', grams: [] },
+  { id: 'glassine', kind: 'papel', line: '01', name: 'Papel Glassine', short: 'Papel glassine', photo: 'media/produtos/glassine.webp', desc: 'Papel de acabamento liso e aparência translúcida, para projetos que pedem apresentação e características específicas de superfície.', grams: ['35 g', '40 g', '60 g'] },
+  { id: 'panetone', kind: 'papel', line: '02', name: 'Papel Panetone', short: 'Papel panetone', photo: 'media/produtos/panetone.webp', desc: 'Para embalagem de panetones e produtos de confeitaria, conforme a necessidade de apresentação e acondicionamento.', grams: [] },
+  { id: 'monolucido', kind: 'papel', line: '03', name: 'Papel Monolúcido', short: 'Papel monolúcido', photo: 'media/produtos/monolucido.webp', desc: 'Acabamento liso característico em uma das faces. Para diferentes projetos de conversão e embalagem.', grams: [] },
+  { id: 'seda', kind: 'papel', line: '04', name: 'Papel Seda', short: 'Papel seda', photo: 'media/produtos/seda.webp', desc: 'Papel leve para proteção, acondicionamento e apresentação de produtos. Calandrado: resistente à água.', grams: ['18 g', '20 g', '25 g'], badge: 'Resistente à água' },
+  { id: 'strong', kind: 'papel', line: '05', name: 'Papel Strong', short: 'Papel strong', photo: 'media/produtos/strong.webp', desc: 'Papel da linha Impermapel para necessidades específicas de embalagem e conversão, conforme a aplicação do cliente.', grams: [] },
+  { id: 'bucha', kind: 'papel', line: '06', name: 'Papel Bucha', short: 'Papel bucha', photo: 'media/produtos/bucha.webp', desc: 'Para aplicações específicas, de acordo com o uso pretendido e as necessidades do processo do cliente.', grams: [] },
+  { id: 'manilha', kind: 'papel', line: '07', name: 'Papel Manilha', short: 'Papel manilha', photo: 'media/produtos/manilha.webp', desc: 'Para soluções de embalagem e acondicionamento, conforme o projeto e a aplicação desejada.', grams: ['35 g', '40 g', '60 g'] },
 ]
+
+export const OTHER: CatalogItem = { id: 'outro', kind: 'papel', name: 'Outro papel ou medida especial', short: 'Outro papel (especificar)', desc: 'Descreva o papel, a largura e a gramatura que você precisa.', grams: [] }
 
 export const SERVICES: CatalogItem[] = [
   { id: 'calandragem', kind: 'servico', name: 'Calandragem de papel', short: 'Serviço de calandragem', desc: 'Passamos o papel pelos cilindros da calandra para deixar a folha mais lisa e fechada.', grams: [] },
   { id: 'rebobinamento', kind: 'servico', name: 'Rebobinamento', short: 'Serviço de rebobinamento', desc: 'Bobinas rebobinadas na largura e no peso que a sua produção usa. Mínimo de 1.000 kg.', grams: [] },
 ]
 
-export const ALL = [...PAPERS, ...SERVICES]
+export const ALL = [...PAPERS, OTHER, ...SERVICES]
 export const byId = (id: string) => ALL.find((p) => p.id === id)

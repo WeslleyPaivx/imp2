@@ -10,10 +10,11 @@ export default function Cta() {
       <div className="wrap">
         <div className="cta__card">
           <div className="cta__fibers" aria-hidden />
-          <img className="cta__logo reveal" src={asset('logo-nav-claro.svg')} alt="Impermapel" width={621} height={288} style={{ ['--reveal-delay' as string]: '0ms' }} />
-          <h2 className="cta__title reveal" style={{ ['--reveal-delay' as string]: '100ms' }}>Peça seu orçamento.</h2>
+          <div className="checks cta__checks" aria-hidden>{Array.from({ length: 20 }).map((_, i) => <i key={i} />)}</div>
+          <img className="cta__logo reveal" src={asset('logo-nav-branco.svg')} alt="Impermapel" width={621} height={288} style={{ ['--reveal-delay' as string]: '0ms' }} />
+          <h2 className="cta__title reveal" style={{ ['--reveal-delay' as string]: '100ms' }}>Vamos encontrar o papel ideal para o seu <em>projeto?</em></h2>
           <p className="cta__text reveal" style={{ ['--reveal-delay' as string]: '200ms' }}>
-            Escolha os papéis, a gramatura, o formato e a quantidade. A ficha do pedido vai pronta para o nosso WhatsApp.
+            Fale com a equipe comercial da Impermapel para consultar especificações, larguras, gramaturas e formatos. Monte o orçamento no catálogo e a ficha vai pronta para o nosso WhatsApp.
           </p>
           <div className="cta__buttons reveal" style={{ ['--reveal-delay' as string]: '300ms' }}>
             {items.length > 0 ? (
@@ -22,7 +23,7 @@ export default function Cta() {
                 <span className="btn__dot"><ArrowRight size={16} weight="bold" /></span>
               </button>
             ) : (
-              <a className="btn btn--light" href="#produtos">
+              <a className="btn btn--light" href="#catalogo">
                 Montar orçamento
                 <span className="btn__dot"><ArrowRight size={16} weight="bold" /></span>
               </a>

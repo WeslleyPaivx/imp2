@@ -1,6 +1,7 @@
 import { renderToString } from 'react-dom/server'
 import App from './App'
 import { FAQ } from './faq'
+import { PAPERS, SERVICES } from './catalog'
 import { SITE_URL, WHATSAPP_NUMBER, EMAIL_COMERCIAL, CNPJ, WHATSAPP_URL } from './site'
 
 /** HTML da página para o Google ler sem precisar rodar o JavaScript. */
@@ -17,7 +18,7 @@ export function jsonLd() {
     name: 'Impermapel',
     legalName: 'Impermapel Indústria e Comércio de Papéis Ltda',
     description:
-      'Indústria e comércio de papéis em Santana de Parnaíba (SP): papel seda resistente à água (calandrado), papel manteiga, manilha, glass e manteca, papel kraft e papel para panetone, em folhas ou bobinas. Calandragem e rebobinamento de papel.',
+      'Indústria e comércio de papéis especiais em Santana de Parnaíba (SP): papel glassine, panetone, monolúcido, seda (resistente à água), strong, bucha e manilha, em bobinas e resmas, em qualquer largura e gramatura. Calandragem e rebobinamento de papel.',
     url: SITE_URL,
     logo: `${SITE_URL}icon-512.png`,
     image: `${SITE_URL}og-image.jpg`,
@@ -41,21 +42,23 @@ export function jsonLd() {
       availableLanguage: 'Portuguese',
       url: WHATSAPP_URL,
     },
-    knowsAbout: ['papel seda resistente à água', 'calandragem de papel', 'rebobinamento de papel', 'papel manteiga', 'papel kraft', 'papel para panetone'],
+    knowsAbout: ['papel seda resistente à água', 'papel glassine', 'papel manilha', 'papel monolúcido', 'papel panetone', 'papel strong', 'papel bucha', 'calandragem de papel', 'rebobinamento de papel'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Papéis e serviços',
+      name: 'Catálogo de papéis Impermapel 2026',
       itemListElement: [
-        ['Papel seda resistente à água', 'Papel seda calandrado nas gramaturas 18, 20 e 25 g/m². Formatos 50×70, 25×35 e 70×100 cm ou sob medida.'],
-        ['Papel manteiga, manilha, glass e manteca', 'Gramaturas 35, 40 e 60 g/m².'],
-        ['Papel kraft', 'Gramatura e formato sob consulta.'],
-        ['Papel para panetone', 'Gramatura e formato sob consulta.'],
-        ['Calandragem de papel', 'Serviço de calandragem: o papel passa por cilindros que deixam a folha mais lisa e fechada.'],
-        ['Rebobinamento de papel', 'Bobinas rebobinadas sob medida. Pedido mínimo de 1.000 kg.'],
-      ].map(([name, description]) => ({
-        '@type': 'Offer',
-        itemOffered: { '@type': name.startsWith('Calandragem') || name.startsWith('Rebobinamento') ? 'Service' : 'Product', name, description },
-      })),
+        ...PAPERS.map((p) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Product',
+            name: p.name,
+            description: p.desc + (p.grams.length ? ` Gramaturas: ${p.grams.join(', ')}/m².` : '') + ' Em bobinas ou resmas.',
+            image: `${SITE_URL}${p.photo}`,
+            brand: { '@type': 'Brand', name: 'Impermapel' },
+          },
+        })),
+        ...SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, description: s.desc } })),
+      ],
     },
   }
   const faq = {

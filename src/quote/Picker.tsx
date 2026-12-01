@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react'
 import { X, Plus, Minus, Check } from '@phosphor-icons/react'
 import { FORMATS, FormatId, byId } from '../catalog'
+import { asset } from '../site'
 import { useQuote } from './QuoteContext'
 import Overlay from './Overlay'
 
@@ -19,6 +20,9 @@ function PickerForm({ id, onDone, onAdd }: { id: string; onDone: () => void; onA
   const p = byId(id)!
   const isService = p.kind === 'servico'
   const [gram, setGram] = useState(p.grams[0] ?? '')
+  const [gramOther, setGramOther] = useState('')
+  const [paper, setPaper] = useState('')
+  const isOther = p.id === 'outro'
   const [format, setFormat] = useState<FormatId>('50x70')
   const [size, setSize] = useState('')
   const [unit, setUnit] = useState<'pacotes' | 'paletes' | 'kg'>(isService ? 'kg' : 'pacotes')
@@ -46,8 +50,8 @@ function PickerForm({ id, onDone, onAdd }: { id: string; onDone: () => void; onA
     const f = FORMATS.find((x) => x.id === format)
     onAdd({
       productId: p.id,
-      name: p.short,
-      gram: isService ? '' : p.grams.length ? `${gram}/m²` : gram.trim(),
+      name: isOther ? `Outro papel: ${paper.trim()}` : p.short,
+      gram: isService ? '' : p.grams.length && gram !== 'outra' ? `${gram}/m²` : (gram === 'outra' ? gramOther : gram).trim(),
       format: isService ? '' : f ? f.label + ('note' in f && f.note ? ` · ${f.note}` : '') : '',
       size: format === 'bobina' && !isService && size.trim() ? `largura ${size.trim()}` : size.trim(),
       qty: Math.max(1, Math.round(qty)),
@@ -60,7 +64,7 @@ function PickerForm({ id, onDone, onAdd }: { id: string; onDone: () => void; onA
   return (
     <form className="pk" onSubmit={submit}>
       <header className="pk__head">
-        <div className={`pk__swatch tone-${p.tone ?? 'servico'}`} aria-hidden><i /><i /></div>
+        {p.photo ? <img className="pk__photo" src={asset(p.photo)} alt="" width={64} height={64} /> : <div className="pk__swatch tone-servico" aria-hidden><i /><i /></div>}
         <div>
           <span className="label">{isService ? 'Serviço' : 'Papel'}</span>
           <h2>{p.name}</h2>
@@ -69,18 +73,28 @@ function PickerForm({ id, onDone, onAdd }: { id: string; onDone: () => void; onA
       </header>
 
       <div className="pk__body">
+        {isOther && (
+          <label className="pk__field">
+            <span className="pk__legend">Qual papel?</span>
+            <input className="pk__input" type="text" required placeholder="Ex.: papel kraft natural, papel monolúcido branco…" value={paper} onChange={(e) => setPaper(e.target.value)} data-autofocus />
+          </label>
+        )}
+
         {!isService && (
           <fieldset className="pk__field">
             <legend>Gramatura</legend>
             {p.grams.length ? (
-              <div className="pk__chips">
-                {p.grams.map((g) => (
-                  <label key={g} className={`chip${gram === g ? ' chip--on' : ''}`}>
-                    <input type="radio" name="gram" value={g} checked={gram === g} onChange={() => setGram(g)} />
-                    {g}/m²
-                  </label>
-                ))}
-              </div>
+              <>
+                <div className="pk__chips">
+                  {[...p.grams, 'outra'].map((g) => (
+                    <label key={g} className={`chip${gram === g ? ' chip--on' : ''}`}>
+                      <input type="radio" name="gram" value={g} checked={gram === g} onChange={() => setGram(g)} />
+                      {g === 'outra' ? 'Outra' : `${g}/m²`}
+                    </label>
+                  ))}
+                </div>
+                {gram === 'outra' && <input className="pk__input" type="text" placeholder="Qual gramatura? (ex.: 30 g)" value={gramOther} onChange={(e) => setGramOther(e.target.value)} required />}
+              </>
             ) : (
               <input className="pk__input" type="text" placeholder="Sob consulta: informe se souber (ex.: 80 g)" value={gram} onChange={(e) => setGram(e.target.value)} />
             )}
@@ -98,7 +112,7 @@ function PickerForm({ id, onDone, onAdd }: { id: string; onDone: () => void; onA
                 </label>
               ))}
             </div>
-            {format === '50x70' && <p className="pk__hint">Pacote com 400 folhas.</p>}
+            <p className="pk__hint">{format === '50x70' ? 'Pacote com 400 folhas. ' : ''}Qualquer largura e gramatura, mediante a conjugação.</p>
             {format === 'medida' && <input className="pk__input" type="text" placeholder="Medida desejada (ex.: 40 × 60 cm)" value={size} onChange={(e) => setSize(e.target.value)} required />}
             {format === 'bobina' && <input className="pk__input" type="text" placeholder="Largura da bobina (opcional)" value={size} onChange={(e) => setSize(e.target.value)} />}
           </fieldset>

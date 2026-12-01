@@ -1,22 +1,27 @@
 :root {
-  /* papel */
-  --bg: #f3efe6;
-  --edge: #f3efe6;
-  --paper: #fbf9f4;
-  --paper-2: #f7f4ec;
+  /* fundos: um pouco mais escuro que o branco, e o verde do catálogo nas seções fortes */
+  --bg: #e7eae0;
+  --edge: #e7eae0;
+  --paper: #ffffff;
+  --paper-2: #f5f6f1;
+  --dark: #2e3b21;
+  --dark-2: #3b4c2b;
 
-  /* tinta */
-  --ink: #4c5440;
-  --ink-strong: #3b452c;
-  --ink-dim: #6d6f63;
-  --ink-faint: #93948a;
-  --line: rgba(27, 29, 22, 0.1);
-  --line-strong: rgba(27, 29, 22, 0.16);
+  /* texto */
+  --ink: #425034;
+  --ink-strong: #2b3820;
+  --ink-dim: #636c58;
+  --ink-faint: #899180;
+  --line: rgba(43, 56, 32, 0.12);
+  --line-strong: rgba(43, 56, 32, 0.2);
 
-  /* marca */
-  --green: #737e5c;
-  --green-deep: #4d5739;
-  --green-ink: #4d5739;
+  /* marca (cores do logo e do catálogo 2026) */
+  --green: #52683c;
+  --green-deep: #3b4c2b;
+  --green-ink: #2e3b21;
+  --green-light: #67934a;
+  --khaki: #8a946b;
+  --leaf: #a8c97f;
   --kraft: #c29a6b;
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);

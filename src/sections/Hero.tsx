@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ArrowRight, ArrowDown } from '@phosphor-icons/react'
+import { ArrowRight, ArrowDown, Package, Ruler, Truck } from '@phosphor-icons/react'
 import { WHATSAPP_URL, asset } from '../site'
 import { prefersReduced } from '../motion/env'
 import './Hero.css'
@@ -74,60 +74,62 @@ export default function Hero({ onReady, ready }: Props) {
 
   return (
     <section className="hero" aria-label="Impermapel">
-      <div className="hero__glow" aria-hidden />
+      <div className="hero__media" ref={stageRef} aria-hidden>
+        <video
+          ref={videoRef}
+          className="hero__video"
+          src={asset('media/gota-cinza.mp4')}
+          poster={asset('media/gota-cinza-poster.jpg')}
+          muted
+          playsInline
+          preload="auto"
+        />
+      </div>
+      <div className="checks hero__checks" aria-hidden>{Array.from({ length: 16 }).map((_, i) => <i key={i} />)}</div>
 
       <nav className="nav">
         <a href="#" className="nav__logo" aria-label="Impermapel, início">
-          <img src={asset('logo-nav.svg')} alt="Impermapel" width={621} height={288} />
+          <img src={asset('logo-nav-branco.svg')} alt="Impermapel" width={621} height={282} />
         </a>
-        <div className="nav__pill glass">
+        <div className="nav__pill glass-dark">
+          <a href="#catalogo">Catálogo</a>
           <a href="#papel-seda">Papel seda</a>
-          <a href="#produtos">Produtos</a>
           <a href="#processo">Processo</a>
         </div>
-        <a className="btn btn--dark nav__cta" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+        <a className="btn btn--light nav__cta" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
           Fale conosco
           <span className="btn__dot"><ArrowRight size={16} weight="bold" /></span>
         </a>
       </nav>
 
       <div className="hero__content">
-        <h1 className="hero__eyebrow reveal" style={{ ['--reveal-delay' as string]: '0ms' }}>
-          Fábrica de papel seda resistente à água<span className="hero__loc"><span className="hero__dot"> · </span>Santana de Parnaíba, SP</span>
+        <img className="hero__logo reveal" style={{ ['--reveal-delay' as string]: '0ms' }} src={asset('logo-branco.svg')} alt="" width={621} height={305} />
+        <h1 className="hero__title reveal" style={{ ['--reveal-delay' as string]: '120ms' }}>
+          <span className="sr-only">Impermapel: </span>
+          O papel ideal para o seu <em>projeto.</em>
         </h1>
-        <p className="hero__title title reveal" style={{ ['--reveal-delay' as string]: '0ms' }}>
-          <span className="dim">A água bate.</span>
-          O papel <span className="serif">segura.</span>
+        <p className="hero__lead reveal" style={{ ['--reveal-delay' as string]: '220ms' }}>
+          Papéis especiais em bobinas e resmas, em qualquer largura e gramatura. Papel seda resistente à água, glassine, manilha, monolúcido e mais, direto da fábrica em Santana de Parnaíba (SP) para todo o Brasil.
         </p>
-        <div className="hero__ctas reveal" style={{ ['--reveal-delay' as string]: '150ms' }}>
-          <a className="btn btn--dark" href="#produtos">
-            Montar orçamento
+        <div className="hero__ctas reveal" style={{ ['--reveal-delay' as string]: '320ms' }}>
+          <a className="btn btn--light" href="#catalogo">
+            Ver catálogo
             <span className="btn__dot"><ArrowRight size={16} weight="bold" /></span>
           </a>
-          <a className="btn btn--glass glass" href="#produtos">Ver produtos</a>
+          <a className="btn btn--glass glass-dark" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Falar no WhatsApp</a>
         </div>
       </div>
 
-      <div className="hero__stage" ref={stageRef} aria-hidden>
-        <video
-          ref={videoRef}
-          className="hero__video"
-          src={asset('media/gota-hero.mp4')}
-          poster={asset('media/gota-hero-poster.jpg')}
-          muted
-          playsInline
-          preload="auto"
-        />
-      </div>
+      <ul className={`hero__facts${ready ? ' is-in' : ''}`}>
+        <li><Package size={22} /><span><b>Bobinas e resmas</b>todos os papéis</span></li>
+        <li><Ruler size={22} /><span><b>Qualquer largura e gramatura</b>mediante a conjugação</span></li>
+        <li><Truck size={22} /><span><b>Todo o Brasil</b>entrega em média 15 dias</span></li>
+      </ul>
 
       <div className="hero__scroll" aria-hidden>
         <span>Role a página</span>
         <i><ArrowDown size={12} /></i>
       </div>
-
-      <p className="hero__corner reveal" style={{ ['--reveal-delay' as string]: '300ms' }}>
-        Nosso papel seda passa pela <u>calandra</u> e fica mais liso e fechado: a água <b>demora muito mais</b> para entrar.
-      </p>
     </section>
   )
 }

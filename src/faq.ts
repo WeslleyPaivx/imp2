@@ -7,12 +7,16 @@ export const FAQ: { q: string; a: string }[] = [
     a: 'Ele é resistente à água. O papel seda passa pela calandra, que prensa e alisa a folha: a superfície fica mais lisa e fechada, a gota fica por cima e a água demora muito mais para entrar do que num papel seda comum.',
   },
   {
-    q: 'Quais gramaturas de papel seda vocês fabricam?',
-    a: 'Papel seda nas gramaturas 18, 20 e 25 g/m². Os papéis manteiga, manilha, glass e manteca saem em 35, 40 e 60 g/m². Papel kraft e papel para panetone têm gramatura sob consulta.',
+    q: 'Quais papéis a Impermapel fabrica?',
+    a: 'Papel glassine, papel panetone, papel monolúcido, papel seda, papel strong, papel bucha e papel manilha. Todos em bobinas ou resmas.',
+  },
+  {
+    q: 'Quais gramaturas estão disponíveis?',
+    a: 'Papel seda em 18, 20 e 25 g/m²; glassine e manilha em 35, 40 e 60 g/m². Para os demais papéis, a gramatura é sob consulta. Fazemos qualquer largura e gramatura, mediante a conjugação.',
   },
   {
     q: 'Quais são os formatos de papel disponíveis?',
-    a: 'Formatos padrão de 50×70 cm (pacote com 400 folhas), 25×35 cm e 70×100 cm. Formatos específicos e bobinas rebobinadas sob consulta.',
+    a: 'Todos os papéis saem em bobinas ou resmas. Resmas nos formatos 50×70 cm (pacote com 400 folhas), 25×35 cm e 70×100 cm, ou sob medida. Bobinas em qualquer largura, mediante a conjugação.',
   },
   {
     q: 'Qual é o pedido mínimo?',

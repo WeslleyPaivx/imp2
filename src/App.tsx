@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import Hero from './sections/Hero'
-import Marquee from './sections/Marquee'
 import DropTest from './sections/DropTest'
 import Stats from './sections/Stats'
 import Process from './sections/Process'
-import Products from './sections/Products'
+import Catalog from './sections/Catalog'
 import Factory from './sections/Factory'
 import Cta from './sections/Cta'
 import Faq from './sections/Faq'
@@ -60,10 +59,9 @@ export default function App() {
       <Loader done={ready} />
       <main>
         <Hero onReady={handleReady} ready={ready} />
-        {desktop && <Marquee />}
+        <Catalog />
         <DropTest ready={ready} desktop={desktop} />
         <Stats />
-        <Products />
         <Process />
         <Factory desktop={desktop} />
         <Faq />
