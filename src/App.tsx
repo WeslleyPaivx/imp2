@@ -7,6 +7,7 @@ import Process from './sections/Process'
 import Products from './sections/Products'
 import Factory from './sections/Factory'
 import Cta from './sections/Cta'
+import Faq from './sections/Faq'
 import Footer from './sections/Footer'
 import Loader from './sections/Loader'
 import { useReveal } from './motion/useReveal'
@@ -60,6 +61,7 @@ export default function App() {
         <Products />
         <Process />
         <Factory desktop={desktop} />
+        <Faq />
         <Cta />
       </main>
       <Footer />

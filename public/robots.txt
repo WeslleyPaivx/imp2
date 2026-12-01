@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://imp-2-sepia.vercel.app/sitemap.xml

@@ -13,7 +13,10 @@ import './styles/glass.css'
 import './styles/reveal.css'
 import App from './App'
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+// o HTML pré-renderizado serve ao Google; no navegador o React monta a página do zero
+const rootEl = document.getElementById('root')!
+rootEl.innerHTML = ''
+ReactDOM.createRoot(rootEl).render(
   <React.StrictMode>
     <App />
   </React.StrictMode>,

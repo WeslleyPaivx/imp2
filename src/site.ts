@@ -1,4 +1,6 @@
 /** Dados da Impermapel usados no site inteiro. */
+/** Endereço oficial do site (troque quando o domínio próprio estiver apontado). Também em index.html, robots.txt e sitemap.xml. */
+export const SITE_URL = 'https://imp-2-sepia.vercel.app/'
 export const WHATSAPP_NUMBER = '5511915722244'
 export const WHATSAPP_LABEL = '(11) 91572-2244'
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(

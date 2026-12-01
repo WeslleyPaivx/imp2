@@ -5,7 +5,7 @@ import './Footer.css'
 const COLS = [
   { t: 'Produtos', links: [['Papel seda', '#papel-seda'], ['Manteiga e manilha', '#produtos'], ['Papel kraft', '#produtos'], ['Papel para panetone', '#produtos']] },
   { t: 'Serviços', links: [['Calandragem', '#processo'], ['Rebobinamento', '#processo'], ['Corte sob medida', '#produtos'], ['Entrega no Brasil', '#processo']] },
-  { t: 'Contato', links: [[`WhatsApp ${WHATSAPP_LABEL}`, WHATSAPP_URL], [EMAIL_COMERCIAL, `mailto:${EMAIL_COMERCIAL}`], [EMAIL_CONTATO, `mailto:${EMAIL_CONTATO}`]] },
+  { t: 'Contato', links: [[`WhatsApp ${WHATSAPP_LABEL}`, WHATSAPP_URL], ['Perguntas frequentes', '#perguntas'], [EMAIL_COMERCIAL, `mailto:${EMAIL_COMERCIAL}`], [EMAIL_CONTATO, `mailto:${EMAIL_CONTATO}`]] },
 ]
 
 export default function Footer() {

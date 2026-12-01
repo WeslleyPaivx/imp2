@@ -24,6 +24,9 @@ export default function Products() {
             <span className="dim">Nossos papéis,</span>
             em folha ou bobina.
           </h2>
+          <p className="prod__sub reveal" style={{ ['--reveal-delay' as string]: '200ms' }}>
+            Papel seda, papel manteiga, papel kraft e papel para panetone no atacado, direto da fábrica em Santana de Parnaíba (SP) para todo o Brasil.
+          </p>
         </div>
 
         <div className="prod__grid">

@@ -2,7 +2,11 @@
   "name": "impermapel-site",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "vite", "build": "tsc && vite build", "preview": "vite preview" },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "preview": "vite preview"
+  },
   "dependencies": {
     "@fontsource/instrument-serif": "5.2.8",
     "@fontsource/jetbrains-mono": "5.3.0",
@@ -23,5 +27,7 @@
     "typescript": "5.9.3",
     "vite": "6.4.2"
   },
-  "overrides": { "three-mesh-bvh": "^0.8.0" }
+  "overrides": {
+    "three-mesh-bvh": "^0.8.0"
+  }
 }

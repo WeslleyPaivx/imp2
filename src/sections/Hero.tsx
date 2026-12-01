@@ -92,13 +92,13 @@ export default function Hero({ onReady, ready }: Props) {
       </nav>
 
       <div className="hero__content">
-        <p className="hero__eyebrow reveal" style={{ ['--reveal-delay' as string]: '0ms' }}>
-          Indústria e comércio de papéis<span className="hero__loc"><span className="hero__dot"> · </span>Santana de Parnaíba, SP</span>
-        </p>
-        <h1 className="hero__title title reveal" style={{ ['--reveal-delay' as string]: '0ms' }}>
+        <h1 className="hero__eyebrow reveal" style={{ ['--reveal-delay' as string]: '0ms' }}>
+          Fábrica de papel seda resistente à água<span className="hero__loc"><span className="hero__dot"> · </span>Santana de Parnaíba, SP</span>
+        </h1>
+        <p className="hero__title title reveal" style={{ ['--reveal-delay' as string]: '0ms' }}>
           <span className="dim">A água bate.</span>
           O papel <span className="serif">segura.</span>
-        </h1>
+        </p>
         <div className="hero__ctas reveal" style={{ ['--reveal-delay' as string]: '150ms' }}>
           <a className="btn btn--dark" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
             Pedir orçamento
