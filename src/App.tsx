@@ -4,6 +4,7 @@ import DropTest from './sections/DropTest'
 import Stats from './sections/Stats'
 import Process from './sections/Process'
 import Catalog from './sections/Catalog'
+import Services from './sections/Services'
 import Factory from './sections/Factory'
 import Cta from './sections/Cta'
 import Faq from './sections/Faq'
@@ -47,9 +48,10 @@ export default function App() {
         <Hero ready={ready} />
         <Catalog />
         <DropTest ready={ready} desktop={desktop} />
-        <Stats />
+        <Services />
         <Process />
         <Factory desktop={desktop} />
+        <Stats />
         <Faq />
         <Cta />
       </main>

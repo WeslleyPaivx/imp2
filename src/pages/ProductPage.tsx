@@ -47,7 +47,7 @@ function Detail({ p }: { p: CatalogItem }) {
             {p.badge && <span className="pcard__badge">{p.badge}</span>}
           </figure>
           <div className="pd__info">
-            <span className="pd__line reveal">Linha de papéis {p.line}</span>
+            <span className="pd__line reveal">Catálogo de papéis 2026</span>
             <h1 className="pd__title reveal" style={{ ['--reveal-delay' as string]: '100ms' }}>{p.name}</h1>
             <p className="pd__desc reveal" style={{ ['--reveal-delay' as string]: '180ms' }}>{p.desc}</p>
             <ul className="pd__chips reveal" style={{ ['--reveal-delay' as string]: '240ms' }}>
@@ -113,7 +113,6 @@ function Others({ p }: { p: CatalogItem }) {
           {others.map((o, i) => (
             <a key={o.id} href={`/${o.slug}`} className="pd__mini reveal" style={{ ['--reveal-delay' as string]: `${60 + i * 60}ms` }}>
               <img {...responsive(o.photo!, [240, 360])} sizes="(max-width: 600px) 45vw, 200px" alt={o.name} width={240} height={240} loading="lazy" decoding="async" />
-              <span className="pd__miniLine">Linha {o.line}</span>
               <b>{o.name}</b>
             </a>
           ))}
